@@ -11,19 +11,23 @@ nav:
       - Schema Tables: schema/table.md
       - Sensor Data: schema/data.md
       - Requirements: schema/requirement.md
+      - LiDAR Pack Format: schema/pack.md
   - Tutorials:
       - Initialization: tutorials/initialize.md
       - Visualization: tutorials/render.md
       - Schema Customization: tutorials/customize.md
       - Sanity Check: tutorials/sanity.md
+      - LiDAR Compression: tutorials/pack.md
   - CLI:
       - Home: cli/index.md
       - t4viz: cli/t4viz.md
       - t4sanity: cli/t4sanity.md
+      - t4pack: cli/t4pack.md
   - API References:
       - t4_devkit.tier4: apis/tier4.md
       - t4_devkit.helper: apis/helper.md
       - t4_devkit.sanity: apis/sanity.md
+      - t4_devkit.pack: apis/pack.md
       - t4_devkit.schema:
           - Home: apis/schema/index.md
           - Schema Names: apis/schema/name.md

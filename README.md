@@ -75,3 +75,24 @@ More details, please refer to [`t4viz` CLI](./docs/cli/t4viz.md) or [API usage](
 `t4-devkit` provides a set of sanity checks to ensure the correctness of the data.
 
 More details, please refer to [`t4sanity` CLI](./docs/cli/t4sanity.md) or [API usage](./docs/tutorials/sanity.md).
+
+### Lossless LiDAR Compression
+
+A scene's LiDAR frames can be stored in a single file about **2.6x smaller**, from which every
+original `.pcd.bin` is reproduced byte for byte:
+
+```shell
+t4pack pack   <scene>/data/LIDAR_CONCAT <scene>/data/LIDAR_CONCAT.pack
+t4pack verify <scene>/data/LIDAR_CONCAT.pack --src-dir <scene>/data/LIDAR_CONCAT
+```
+
+Reading is transparent — the loose file is used when it exists, the pack when it does not:
+
+```python
+from t4_devkit.pack import load_frame
+
+points = load_frame("<scene>/data/LIDAR_CONCAT/00000.pcd.bin")  # (N, 5) float32
+```
+
+More details, please refer to [`t4pack` CLI](./docs/cli/t4pack.md), the
+[format specification](./docs/schema/pack.md) or [API usage](./docs/tutorials/pack.md).
