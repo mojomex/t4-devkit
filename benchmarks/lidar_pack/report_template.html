@@ -1,0 +1,1192 @@
+<title>Pack vs Off-the-Shelf</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #f5f6f8;
+    --panel: #fcfcfd;
+    --panel-2: #eef0f4;
+    --ink: #14171c;
+    --ink-soft: #5a626e;
+    --ink-faint: #8a919c;
+    --rule: #dde1e7;
+    --rule-soft: #e8ebef;
+    --t4pack: #2a78d6;
+    --hdf5: #eb6834;
+    --zarr: #1baf7a;
+    --shadow:
+      0 1px 2px rgba(20, 23, 28, 0.06), 0 8px 24px -16px rgba(20, 23, 28, 0.18);
+
+    --mono:
+      ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Roboto Mono",
+      Menlo, Consolas, "Liberation Mono", monospace;
+    --sans:
+      system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #14161a;
+      --panel: #1b1e23;
+      --panel-2: #22262c;
+      --ink: #edeff3;
+      --ink-soft: #9aa3b0;
+      --ink-faint: #6d7683;
+      --rule: #2a2f37;
+      --rule-soft: #23272e;
+      --t4pack: #3987e5;
+      --hdf5: #d95926;
+      --zarr: #199e70;
+      --shadow:
+        0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #14161a;
+    --panel: #1b1e23;
+    --panel-2: #22262c;
+    --ink: #edeff3;
+    --ink-soft: #9aa3b0;
+    --ink-faint: #6d7683;
+    --rule: #2a2f37;
+    --rule-soft: #23272e;
+    --t4pack: #3987e5;
+    --hdf5: #d95926;
+    --zarr: #199e70;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem) 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .prose {
+    max-width: 68ch;
+  }
+
+  /* ---- type ---- */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--mono);
+    font-weight: 600;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+  h2 {
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin: 0 0 1em;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 0.85rem;
+  }
+  .lede {
+    font-size: clamp(1.02rem, 1.9vw, 1.18rem);
+    color: var(--ink-soft);
+  }
+  code,
+  .num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  code {
+    font-size: 0.88em;
+    background: var(--panel-2);
+    padding: 0.1em 0.38em;
+    border-radius: 3px;
+  }
+
+  /* ---- masthead ---- */
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2rem;
+  }
+  .runline {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    margin-top: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+
+  /* ---- verdict ---- */
+  .verdict {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--t4pack);
+    border-radius: 2px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: var(--shadow);
+  }
+  .verdict h2 {
+    margin-bottom: 0.7rem;
+  }
+
+  /* ---- stat tiles ---- */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .tile {
+    background: var(--panel);
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+  .tile .k {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .tile .v {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.85rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    display: block;
+  }
+  .tile .s {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  /* ---- figures ---- */
+  figure {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.5rem clamp(0.85rem, 2vw, 1.6rem) 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  figcaption {
+    margin-bottom: 1.25rem;
+  }
+  figcaption h2 {
+    margin-bottom: 0.45rem;
+  }
+  figcaption p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 70ch;
+  }
+  .plot {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.3rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    flex: none;
+  }
+
+  /* ---- table ---- */
+  .tablewrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--panel);
+    max-height: 30rem;
+    overflow-y: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.82rem;
+  }
+  th,
+  td {
+    text-align: right;
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--rule-soft);
+    white-space: nowrap;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    background: var(--panel);
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    user-select: none;
+  }
+  th:hover {
+    color: var(--ink);
+  }
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+  td {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  tbody tr:hover {
+    background: var(--panel-2);
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 0.55rem;
+    vertical-align: baseline;
+  }
+
+  /* ---- notes ---- */
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .note {
+    border-top: 2px solid var(--rule);
+    padding-top: 0.9rem;
+  }
+  .note h3 {
+    margin-bottom: 0.4rem;
+  }
+  .note p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  ul {
+    padding-left: 1.1rem;
+    margin: 0 0 1em;
+  }
+  li {
+    margin-bottom: 0.45rem;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  .tip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    background: var(--ink);
+    color: var(--ground);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    padding: 0.5rem 0.65rem;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.12s;
+    white-space: pre;
+    max-width: 90vw;
+  }
+  .tip.on {
+    opacity: 1;
+  }
+
+  a {
+    color: var(--t4pack);
+  }
+  :focus-visible {
+    outline: 2px solid var(--t4pack);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">t4-devkit · feat/lidar-pack · commit 44a459f</p>
+    <h1>Pack vs Off-the-Shelf</h1>
+    <p class="lede prose" style="margin-top: 1.1rem">
+      The <code>t4pack</code> codec compresses every LiDAR frame as an
+      independent zstd stream. This measures that design against HDF5 and Zarr
+      on identical bytes, one frame per store, across 81 lossless
+      configurations.
+    </p>
+    <div class="runline">
+      <span>88 frames</span><span>11 datasets</span><span>528 MB raw</span>
+      <span>81 configs</span><span>7,128 measurements</span
+      ><span>0 failures</span>
+    </div>
+  </header>
+
+  <section class="verdict">
+    <h2>The codec works. It is not clearly worth keeping.</h2>
+    <div class="prose">
+      <p>
+        At a matched zstd level, <code>t4pack</code> compresses about
+        <strong>2% better</strong> than plain <code>h5py</code> with byte
+        shuffle — the entire payoff of its adaptive column narrowing. HDF5 gives
+        that back by reading whole frames <strong>15% faster</strong> and a
+        single column <strong>5.7&times; faster</strong>, because a pack frame
+        is one zstd stream and cannot decode a column in isolation.
+      </p>
+      <p style="margin-bottom: 0">
+        Nothing off-the-shelf dominates it outright, so the format is
+        defensible. But the margin it defends is thin, and it is bought with a
+        container the rest of the ecosystem cannot read.
+      </p>
+    </div>
+  </section>
+
+  <section class="tiles" id="tiles"></section>
+
+  <figure>
+    <figcaption>
+      <h2>Ratio against read speed</h2>
+      <p>
+        Every one of the 81 configurations, measured on the same 88 frames. Up
+        is smaller on disk; right is faster to read back. The outlined points
+        are the Pareto frontier — the configurations nothing else beats on both
+        axes at once. Read throughput is on a log scale.
+      </p>
+    </figcaption>
+    <div class="legend" id="legend-1"></div>
+    <div class="plot">
+      <svg
+        id="scatter"
+        viewBox="0 0 900 520"
+        role="img"
+        aria-label="Scatter plot of compression ratio against warm read throughput for 81 configurations"
+      ></svg>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>
+      <h2>Byte shuffle is the whole game</h2>
+      <p>
+        The same Blosc-zstd compressor at the same level, changing only the
+        shuffle filter. Byte shuffle lifts the ratio by about 36%; bit shuffle —
+        the more aggressive option — lands below it in both libraries. Blosc is
+        used here because it is the only place both libraries reach all three
+        shuffle modes.
+      </p>
+    </figcaption>
+    <div class="legend" id="legend-2"></div>
+    <div class="plot">
+      <svg
+        id="shuffle"
+        viewBox="0 0 900 330"
+        role="img"
+        aria-label="Grouped bar chart of compression ratio by shuffle mode for HDF5 and Zarr"
+      ></svg>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>
+      <h2>Reading one column</h2>
+      <p>
+        Time to pull a single field out of a stored frame. HDF5 and Zarr
+        decompress just that column; <code>t4pack</code> must decode the entire
+        frame and slice it, which is the cost of the design that makes
+        whole-frame reads cheap.
+      </p>
+    </figcaption>
+    <div class="plot">
+      <svg
+        id="colread"
+        viewBox="0 0 900 300"
+        role="img"
+        aria-label="Bar chart of single-column read latency by configuration"
+      ></svg>
+    </div>
+  </figure>
+
+  <section>
+    <p class="eyebrow">All measurements</p>
+    <h2 style="margin-bottom: 0.6rem">81 configurations</h2>
+    <p
+      class="prose"
+      style="color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 1.1rem"
+    >
+      Click a column heading to sort. Ratio is total raw bytes over total stored
+      bytes across all 88 frames; throughput is total megabytes over total
+      seconds. Every row reproduced all 88 frames byte for byte.
+    </p>
+    <div class="tablewrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-k="config">Configuration</th>
+            <th data-k="ratio">Ratio</th>
+            <th data-k="write_mbps">Write MB/s</th>
+            <th data-k="read_warm_mbps">Read MB/s</th>
+            <th data-k="read_cold_mbps">Cold MB/s</th>
+            <th data-k="read_warm_ms">Frame ms</th>
+            <th data-k="read_col_ms">Column ms</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Findings</p>
+    <div class="notes">
+      <div class="note">
+        <h3>Narrowing buys ~2%</h3>
+        <p>
+          t4pack proved <code>intensity</code> fits <code>u8</code> and
+          <code>ring</code> fits <code>i8</code> on all 88 frames. Against
+          byte-shuffled zstd at the same level that is worth +2.0% at L3, +2.5%
+          at L9, +1.9% at L19.
+        </p>
+      </div>
+      <div class="note">
+        <h3>Level 9 is the sweet spot</h3>
+        <p>
+          zstd 19 buys 3.1% over zstd 9 and costs 9&times; the write time — 84
+          MB/s down to 9 MB/s. For a write-once archive that trade is arguable;
+          for anything else it is not.
+        </p>
+      </div>
+      <div class="note">
+        <h3>HDF5 beats Zarr on reads</h3>
+        <p>
+          At identical settings HDF5 reads roughly 1.8&times; faster than Zarr
+          for the same ratio — 620 vs 342 MB/s at zstd-19 with byte shuffle.
+          Zarr's per-chunk files and Python-level codec chain cost more than its
+          metadata saves.
+        </p>
+      </div>
+      <div class="note">
+        <h3>The ratio ceiling is LZMA</h3>
+        <p>
+          <code>zarr/lzma</code> with byte shuffle is the only configuration
+          that out-compresses t4pack (2.485 vs 2.455), and it reads at 40 MB/s —
+          thirteen times slower. There is no large ratio win left on this data.
+        </p>
+      </div>
+      <div class="note">
+        <h3>Consistent across vehicles</h3>
+        <p>
+          The ranking is identical on j6gen2 and jpntaxigen2. jpntaxigen2 frames
+          compress slightly better throughout (t4pack 2.52 vs 2.42), so the
+          conclusion does not hinge on the sample mix.
+        </p>
+      </div>
+      <div class="note">
+        <h3>Bit shuffle never wins</h3>
+        <p>
+          Across every compressor and level tested, bit shuffle lands below byte
+          shuffle on this data — 2.206 vs 2.325 at HDF5 zstd-9. Float32
+          coordinates have structure at byte boundaries, not bit boundaries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Method</p>
+    <h2 style="margin-bottom: 0.9rem">How this was measured</h2>
+    <div class="prose">
+      <ul>
+        <li>
+          <strong>One frame per store.</strong> Every container holds a single
+          frame, matching the granularity t4pack is built for. No whole-sequence
+          variants, which would measure a different design.
+        </li>
+        <li>
+          <strong>Columns split, dtype untouched.</strong> HDF5 and Zarr get one
+          array per column, every column float32 exactly as it arrives, chunked
+          as a single chunk. They are told nothing about which columns hold
+          integers, so the setup stays plug-and-play for any number and order of
+          columns.
+        </li>
+        <li>
+          <strong>Fixed sample.</strong> 88 frames across 11 dataset UUIDs — 8
+          j6gen2, 3 jpntaxigen2 — evenly spaced through each sequence and pinned
+          in <code>frames.json</code>
+          before any measurement ran.
+        </li>
+        <li>
+          <strong>Local disk.</strong> The dataset root is an NFS4 mount, so
+          frames were staged to local NVMe first. Timing against the mount would
+          have measured the network.
+        </li>
+        <li>
+          <strong>Single-threaded.</strong> <code>BLOSC_NTHREADS</code>,
+          <code>BLOSC2_NTHREADS</code> and <code>OMP_NUM_THREADS</code> pinned
+          to 1 so throughput reflects the algorithm rather than how many cores a
+          library grabs by default.
+        </li>
+        <li>
+          <strong>Lossless enforced.</strong> Every configuration had to
+          reproduce the original frame byte for byte before it was timed. All 81
+          did. The lossy filters both libraries ship — SZ, SZ3, ZFP, Sperr,
+          ZFPY, Quantize, BitRound — are excluded on principle.
+        </li>
+        <li>
+          <strong>Cold reads are genuinely cold.</strong> Each store is fsynced
+          and evicted with <code>POSIX_FADV_DONTNEED</code> before a cold read,
+          since that call skips dirty pages.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Caveats</p>
+    <h2 style="margin-bottom: 0.9rem">Where the comparison is not symmetric</h2>
+    <div class="prose">
+      <ul>
+        <li>
+          <strong>Zarr cannot do bit shuffle outside Blosc.</strong> Its
+          bit-shuffle arm therefore runs on Blosc's own 1–9
+          <code>clevel</code> scale, which does not reach zstd 19. Blosc and
+          raw-zstd levels are never compared directly for that reason; both are
+          swept separately and shown as separate families.
+        </li>
+        <li>
+          <strong>Two codecs exist in only one library.</strong>
+          <code>lzf</code> is h5py-only and <code>lzma</code> is Zarr-only. Both
+          are reported, but neither has a counterpart to be measured against.
+        </li>
+        <li>
+          <strong>t4pack write timing excludes its own verification.</strong>
+          The shipped writer decodes every frame to prove it round-trips — a
+          correctness feature neither other library offers. Timing it would have
+          compared different work, so the measured path is encode plus write
+          only. Real <code>pack_frames</code> writes are roughly a decode
+          slower.
+        </li>
+        <li>
+          <strong>Every configuration here is a documented one-liner.</strong>
+          Nothing was hand-rolled to make a library look better or worse;
+          combinations that would have needed custom glue were left out rather
+          than approximated.
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">
+  __DATA__
+</script>
+<script>
+  (() => {
+    const DATA = JSON.parse(document.getElementById("data").textContent);
+    const rows = DATA.configs;
+    const byName = Object.fromEntries(rows.map((r) => [r.config, r]));
+
+    const LIB = {
+      t4pack: { label: "t4pack", css: "--t4pack" },
+      hdf5: { label: "HDF5", css: "--hdf5" },
+      zarr: { label: "Zarr", css: "--zarr" },
+    };
+    const color = (lib) =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue(LIB[lib].css)
+        .trim();
+
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (n, a = {}) => {
+      const e = document.createElementNS(NS, n);
+      for (const k in a) e.setAttribute(k, a[k]);
+      return e;
+    };
+    const fmt = (v, d = 0) =>
+      v.toLocaleString("en-US", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      });
+
+    /* ---------- tooltip ---------- */
+    const tip = document.getElementById("tip");
+    const showTip = (evt, text) => {
+      tip.textContent = text;
+      tip.classList.add("on");
+      const pad = 14,
+        r = tip.getBoundingClientRect();
+      let x = evt.clientX + pad,
+        y = evt.clientY + pad;
+      if (x + r.width > innerWidth - 8) x = evt.clientX - r.width - pad;
+      if (y + r.height > innerHeight - 8) y = evt.clientY - r.height - pad;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    };
+    const hideTip = () => tip.classList.remove("on");
+
+    const attach = (node, text) => {
+      node.addEventListener("pointerenter", (e) => showTip(e, text));
+      node.addEventListener("pointermove", (e) => showTip(e, text));
+      node.addEventListener("pointerleave", hideTip);
+    };
+
+    /* ---------- stat tiles ---------- */
+    const t4 = byName["t4pack/zstd-19"];
+    const h5 = byName["hdf5/zstd-19/byte"];
+    const tiles = [
+      [
+        "Best t4pack ratio",
+        fmt(t4.ratio, 3),
+        "t4pack / zstd-19, 528 MB down to 215 MB",
+      ],
+      [
+        "Closest off-the-shelf",
+        fmt(h5.ratio, 3),
+        "hdf5 / zstd-19 / byte shuffle — 1.9% behind",
+      ],
+      [
+        "Whole-frame read",
+        fmt(h5.read_warm_mbps / t4.read_warm_mbps, 2) + "×",
+        "HDF5 reads a full frame faster than t4pack",
+      ],
+      [
+        "Single-column read",
+        fmt(t4.read_col_ms / h5.read_col_ms, 1) + "×",
+        "HDF5 pulls one field faster — " +
+          fmt(h5.read_col_ms, 1) +
+          " ms vs " +
+          fmt(t4.read_col_ms, 1) +
+          " ms",
+      ],
+    ];
+    document.getElementById("tiles").innerHTML = tiles
+      .map(
+        ([k, v, s]) =>
+          `<div class="tile"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></div>`,
+      )
+      .join("");
+
+    /* ---------- legends ---------- */
+    const legend = (id, libs) => {
+      document.getElementById(id).innerHTML = libs
+        .map(
+          (l) =>
+            `<span><i class="swatch" style="background:var(${LIB[l].css})"></i>${LIB[l].label}</span>`,
+        )
+        .join("");
+    };
+    legend("legend-1", ["t4pack", "hdf5", "zarr"]);
+    legend("legend-2", ["hdf5", "zarr"]);
+
+    /* ---------- chart 1: scatter ---------- */
+    (() => {
+      const svg = document.getElementById("scatter");
+      const W = 900,
+        H = 520,
+        M = { t: 16, r: 22, b: 52, l: 62 };
+      const iw = W - M.l - M.r,
+        ih = H - M.t - M.b;
+      const xs = rows.map((r) => r.read_warm_mbps),
+        ys = rows.map((r) => r.ratio);
+      const x0 = Math.log10(Math.min(...xs) * 0.85),
+        x1 = Math.log10(Math.max(...xs) * 1.12);
+      const y0 = 1.35,
+        y1 = 2.56;
+      const X = (v) => M.l + ((Math.log10(v) - x0) / (x1 - x0)) * iw;
+      const Y = (v) => M.t + ih - ((v - y0) / (y1 - y0)) * ih;
+
+      const gridCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rule-soft")
+        .trim();
+      const axisCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-faint")
+        .trim();
+      const inkSoft = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-soft")
+        .trim();
+      const surface = getComputedStyle(document.documentElement)
+        .getPropertyValue("--panel")
+        .trim();
+
+      for (const t of [1.4, 1.6, 1.8, 2.0, 2.2, 2.4]) {
+        svg.appendChild(
+          el("line", {
+            x1: M.l,
+            x2: M.l + iw,
+            y1: Y(t),
+            y2: Y(t),
+            stroke: gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: M.l - 12,
+          y: Y(t) + 4,
+          "text-anchor": "end",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t.toFixed(1);
+        svg.appendChild(lb);
+      }
+      for (const t of [20, 50, 100, 200, 500, 1000]) {
+        svg.appendChild(
+          el("line", {
+            x1: X(t),
+            x2: X(t),
+            y1: M.t,
+            y2: M.t + ih,
+            stroke: gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: X(t),
+          y: M.t + ih + 22,
+          "text-anchor": "middle",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t >= 1000 ? "1000" : t;
+        svg.appendChild(lb);
+      }
+      const xt = el("text", {
+        x: M.l + iw / 2,
+        y: H - 8,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+      });
+      xt.textContent = "warm read throughput  (MB/s, log)";
+      svg.appendChild(xt);
+      const yt = el("text", {
+        x: 16,
+        y: M.t + ih / 2,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+        transform: `rotate(-90 16 ${M.t + ih / 2})`,
+      });
+      yt.textContent = "compression ratio";
+      svg.appendChild(yt);
+
+      // Non-frontier points first so the frontier reads on top.
+      const ordered = [...rows].sort((a, b) =>
+        a.pareto_read === b.pareto_read ? 0 : a.pareto_read ? 1 : -1,
+      );
+      for (const r of ordered) {
+        const front = r.pareto_read;
+        const c = el("circle", {
+          cx: X(r.read_warm_mbps),
+          cy: Y(r.ratio),
+          r: front ? 7 : 5,
+          fill: color(r.library),
+          "fill-opacity": front ? 1 : 0.5,
+          stroke: front ? surface : "none",
+          "stroke-width": front ? 2 : 0,
+          style: "cursor:crosshair",
+        });
+        attach(
+          c,
+          `${r.config}\nratio    ${fmt(r.ratio, 3)}\nread     ${fmt(r.read_warm_mbps, 0)} MB/s\nwrite    ${fmt(r.write_mbps, 0)} MB/s\ncolumn   ${fmt(r.read_col_ms, 1)} ms`,
+        );
+        svg.appendChild(c);
+      }
+
+      // Direct labels on the points the argument rests on. The three fastest-reading, densest
+      // points sit almost on top of each other, so those get leader lines out to clear space
+      // rather than offsets that would overlap.
+      const marks = [
+        ["zarr/lzma/byte", 14, 4, "start", false],
+        ["t4pack/zstd-19", -104, -20, "end", true],
+        ["hdf5/zstd-19/byte", -92, 28, "end", true],
+        ["hdf5/lz4/none", -12, -14, "end", false],
+      ];
+      for (const [name, dx, dy, anchor, leader] of marks) {
+        const r = byName[name];
+        if (!r) continue;
+        const px = X(r.read_warm_mbps),
+          py = Y(r.ratio);
+        if (leader) {
+          svg.appendChild(
+            el("line", {
+              x1: px,
+              y1: py,
+              x2: px + dx + 6,
+              y2: py + dy - 4,
+              stroke: axisCol,
+              "stroke-width": 1,
+              "stroke-opacity": 0.55,
+            }),
+          );
+        }
+        const t = el("text", {
+          x: px + dx,
+          y: py + dy,
+          "text-anchor": anchor,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+          fill: inkSoft,
+          "paint-order": "stroke",
+          stroke: surface,
+          "stroke-width": 3.5,
+          "stroke-linejoin": "round",
+        });
+        t.textContent = name;
+        svg.appendChild(t);
+      }
+    })();
+
+    /* ---------- chart 2: shuffle ---------- */
+    (() => {
+      const svg = document.getElementById("shuffle");
+      const W = 900,
+        H = 330,
+        M = { t: 14, r: 22, b: 54, l: 62 };
+      const iw = W - M.l - M.r,
+        ih = H - M.t - M.b;
+      const modes = [
+        ["none", "no shuffle"],
+        ["byte", "byte shuffle"],
+        ["bit", "bit shuffle"],
+      ];
+      const series = [
+        ["hdf5", "hdf5/blosc2-zstd-9/"],
+        ["zarr", "zarr/blosc-zstd-9/"],
+      ];
+      const y1 = 2.6;
+      const Y = (v) => M.t + ih - (v / y1) * ih;
+      const gridCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rule-soft")
+        .trim();
+      const axisCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-faint")
+        .trim();
+      const inkSoft = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-soft")
+        .trim();
+      const surface = getComputedStyle(document.documentElement)
+        .getPropertyValue("--panel")
+        .trim();
+
+      for (const t of [0.5, 1.0, 1.5, 2.0, 2.5]) {
+        svg.appendChild(
+          el("line", {
+            x1: M.l,
+            x2: M.l + iw,
+            y1: Y(t),
+            y2: Y(t),
+            stroke: gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: M.l - 12,
+          y: Y(t) + 4,
+          "text-anchor": "end",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t.toFixed(1);
+        svg.appendChild(lb);
+      }
+      svg.appendChild(
+        el("line", {
+          x1: M.l,
+          x2: M.l + iw,
+          y1: Y(0),
+          y2: Y(0),
+          stroke: axisCol,
+          "stroke-width": 1,
+        }),
+      );
+
+      const gw = iw / modes.length;
+      const bw = Math.min(96, (gw - 34) / series.length);
+      modes.forEach(([mode, label], gi) => {
+        const cx = M.l + gw * gi + gw / 2;
+        const span = bw * series.length + 2;
+        series.forEach(([lib, prefix], si) => {
+          const r = byName[prefix + mode];
+          if (!r) return;
+          // 2px surface gap keeps adjacent bars from reading as one block.
+          const x = cx - span / 2 + si * (bw + 2);
+          const h = Y(0) - Y(r.ratio);
+          const rect = el("path", {
+            d: `M${x} ${Y(0)} L${x} ${Y(r.ratio) + 4} Q${x} ${Y(r.ratio)} ${x + 4} ${Y(r.ratio)}
+              L${x + bw - 4} ${Y(r.ratio)} Q${x + bw} ${Y(r.ratio)} ${x + bw} ${Y(r.ratio) + 4}
+              L${x + bw} ${Y(0)} Z`,
+            fill: color(lib),
+            style: "cursor:crosshair",
+          });
+          attach(
+            rect,
+            `${r.config}\nratio  ${fmt(r.ratio, 3)}\nread   ${fmt(r.read_warm_mbps, 0)} MB/s`,
+          );
+          svg.appendChild(rect);
+          const v = el("text", {
+            x: x + bw / 2,
+            y: Y(r.ratio) - 9,
+            "text-anchor": "middle",
+            "font-size": 13,
+            "font-family": "var(--mono)",
+            fill: inkSoft,
+            "font-weight": 600,
+            "paint-order": "stroke",
+            stroke: surface,
+            "stroke-width": 3,
+            "stroke-linejoin": "round",
+          });
+          v.textContent = fmt(r.ratio, 3);
+          svg.appendChild(v);
+        });
+        const lb = el("text", {
+          x: cx,
+          y: M.t + ih + 24,
+          "text-anchor": "middle",
+          fill: inkSoft,
+          "font-size": 13,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = label;
+        svg.appendChild(lb);
+      });
+      const yt = el("text", {
+        x: 16,
+        y: M.t + ih / 2,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+        transform: `rotate(-90 16 ${M.t + ih / 2})`,
+      });
+      yt.textContent = "compression ratio";
+      svg.appendChild(yt);
+    })();
+
+    /* ---------- chart 3: column read ---------- */
+    (() => {
+      const svg = document.getElementById("colread");
+      const picks = [
+        "t4pack/zstd-19",
+        "zarr/zstd-19/byte",
+        "zarr/blosc-zstd-9/byte",
+        "hdf5/zstd-19/byte",
+        "hdf5/blosc2-zstd-9/byte",
+        "hdf5/lz4/none",
+      ]
+        .map((n) => byName[n])
+        .filter(Boolean)
+        .sort((a, b) => b.read_col_ms - a.read_col_ms);
+      const W = 900,
+        H = 300,
+        M = { t: 14, r: 78, b: 44, l: 232 };
+      const iw = W - M.l - M.r,
+        ih = H - M.t - M.b;
+      const max = Math.max(...picks.map((p) => p.read_col_ms)) * 1.06;
+      const bh = Math.min(30, (ih - (picks.length - 1) * 10) / picks.length);
+      const gridCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rule-soft")
+        .trim();
+      const axisCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-faint")
+        .trim();
+      const inkSoft = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-soft")
+        .trim();
+
+      const X = (v) => M.l + (v / max) * iw;
+      for (const t of [0, 2, 4, 6, 8, 10]) {
+        svg.appendChild(
+          el("line", {
+            x1: X(t),
+            x2: X(t),
+            y1: M.t,
+            y2: M.t + ih,
+            stroke: t === 0 ? axisCol : gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: X(t),
+          y: M.t + ih + 20,
+          "text-anchor": "middle",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t;
+        svg.appendChild(lb);
+      }
+      const step = (ih - bh) / Math.max(1, picks.length - 1);
+      picks.forEach((r, i) => {
+        const y = M.t + i * step;
+        const w = X(r.read_col_ms) - M.l;
+        const bar = el("path", {
+          d: `M${M.l} ${y} L${M.l + w - 4} ${y} Q${M.l + w} ${y} ${M.l + w} ${y + 4}
+            L${M.l + w} ${y + bh - 4} Q${M.l + w} ${y + bh} ${M.l + w - 4} ${y + bh}
+            L${M.l} ${y + bh} Z`,
+          fill: color(r.library),
+          style: "cursor:crosshair",
+        });
+        attach(
+          bar,
+          `${r.config}\ncolumn  ${fmt(r.read_col_ms, 1)} ms\nframe   ${fmt(r.read_warm_ms, 1)} ms`,
+        );
+        svg.appendChild(bar);
+        const nm = el("text", {
+          x: M.l - 14,
+          y: y + bh / 2 + 4,
+          "text-anchor": "end",
+          fill: inkSoft,
+          "font-size": 12.5,
+          "font-family": "var(--mono)",
+        });
+        nm.textContent = r.config;
+        svg.appendChild(nm);
+        const v = el("text", {
+          x: M.l + w + 10,
+          y: y + bh / 2 + 4,
+          "text-anchor": "start",
+          fill: inkSoft,
+          "font-size": 12.5,
+          "font-weight": 600,
+          "font-family": "var(--mono)",
+        });
+        v.textContent = fmt(r.read_col_ms, 1) + " ms";
+        svg.appendChild(v);
+      });
+      const xt = el("text", {
+        x: M.l + iw / 2,
+        y: H - 6,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+      });
+      xt.textContent = "time to read one column  (ms, median)";
+      svg.appendChild(xt);
+    })();
+
+    /* ---------- table ---------- */
+    (() => {
+      const tbody = document.querySelector("#table tbody");
+      let key = "ratio",
+        dir = -1;
+      const draw = () => {
+        const sorted = [...rows].sort((a, b) => {
+          const va = a[key],
+            vb = b[key];
+          return typeof va === "string"
+            ? dir * va.localeCompare(vb)
+            : dir * (va - vb);
+        });
+        tbody.innerHTML = sorted
+          .map(
+            (r) => `<tr>
+        <td><i class="dot" style="background:var(${LIB[r.library].css})"></i>${r.config}</td>
+        <td>${fmt(r.ratio, 3)}</td>
+        <td>${fmt(r.write_mbps, 0)}</td>
+        <td>${fmt(r.read_warm_mbps, 0)}</td>
+        <td>${fmt(r.read_cold_mbps, 0)}</td>
+        <td>${fmt(r.read_warm_ms, 1)}</td>
+        <td>${fmt(r.read_col_ms, 1)}</td>
+      </tr>`,
+          )
+          .join("");
+      };
+      document.querySelectorAll("#table th").forEach((th) => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.k;
+          if (k === key) dir = -dir;
+          else {
+            key = k;
+            dir = k === "config" ? 1 : -1;
+          }
+          draw();
+        });
+      });
+      draw();
+    })();
+  })();
+</script>

@@ -1,0 +1,197 @@
+{
+  "seed": 20260814,
+  "root": "/mnt/qnapdata/t4dataset",
+  "sensor": "LIDAR_CONCAT",
+  "frames_per_dataset": 8,
+  "n_datasets": 11,
+  "n_frames": 88,
+  "datasets": [
+    {
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "version": "0",
+      "n_frames_total": 199,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00024.pcd.bin",
+        "00049.pcd.bin",
+        "00074.pcd.bin",
+        "00099.pcd.bin",
+        "00124.pcd.bin",
+        "00149.pcd.bin",
+        "00174.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "version": "0",
+      "n_frames_total": 198,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00024.pcd.bin",
+        "00049.pcd.bin",
+        "00074.pcd.bin",
+        "00099.pcd.bin",
+        "00123.pcd.bin",
+        "00148.pcd.bin",
+        "00173.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "version": "1",
+      "n_frames_total": 599,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00074.pcd.bin",
+        "00149.pcd.bin",
+        "00224.pcd.bin",
+        "00299.pcd.bin",
+        "00374.pcd.bin",
+        "00449.pcd.bin",
+        "00524.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "version": "0",
+      "n_frames_total": 187,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00023.pcd.bin",
+        "00046.pcd.bin",
+        "00070.pcd.bin",
+        "00093.pcd.bin",
+        "00116.pcd.bin",
+        "00140.pcd.bin",
+        "00163.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "version": "0",
+      "n_frames_total": 179,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00022.pcd.bin",
+        "00044.pcd.bin",
+        "00067.pcd.bin",
+        "00089.pcd.bin",
+        "00111.pcd.bin",
+        "00134.pcd.bin",
+        "00156.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "version": "0",
+      "n_frames_total": 234,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00029.pcd.bin",
+        "00058.pcd.bin",
+        "00087.pcd.bin",
+        "00117.pcd.bin",
+        "00146.pcd.bin",
+        "00175.pcd.bin",
+        "00204.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "version": "0",
+      "n_frames_total": 576,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00072.pcd.bin",
+        "00144.pcd.bin",
+        "00216.pcd.bin",
+        "00288.pcd.bin",
+        "00360.pcd.bin",
+        "00432.pcd.bin",
+        "00504.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "version": "0",
+      "n_frames_total": 179,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00022.pcd.bin",
+        "00044.pcd.bin",
+        "00067.pcd.bin",
+        "00089.pcd.bin",
+        "00111.pcd.bin",
+        "00134.pcd.bin",
+        "00156.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "version": "0",
+      "n_frames_total": 592,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00074.pcd.bin",
+        "00148.pcd.bin",
+        "00222.pcd.bin",
+        "00296.pcd.bin",
+        "00370.pcd.bin",
+        "00444.pcd.bin",
+        "00518.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "version": "0",
+      "n_frames_total": 586,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00073.pcd.bin",
+        "00146.pcd.bin",
+        "00219.pcd.bin",
+        "00293.pcd.bin",
+        "00366.pcd.bin",
+        "00439.pcd.bin",
+        "00512.pcd.bin"
+      ]
+    },
+    {
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "version": "0",
+      "n_frames_total": 595,
+      "num_pts_feats": 5,
+      "frames": [
+        "00000.pcd.bin",
+        "00074.pcd.bin",
+        "00148.pcd.bin",
+        "00223.pcd.bin",
+        "00297.pcd.bin",
+        "00371.pcd.bin",
+        "00446.pcd.bin",
+        "00520.pcd.bin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,885 @@
+{
+  "stage_root": "/home/maxschmeller/.cache/t4pack-bench/frames",
+  "frames": [
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00000.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4114880,
+      "n_points": 205744,
+      "sha256": "b58c070013d6a2742ce7f25dacb9c27c6ed434fffdf2283bc5208b25e6e73ae8"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00024.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00024.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4475460,
+      "n_points": 223773,
+      "sha256": "953c10bbbe9af425f6d40457dd060bf45b7b3ac7e3e143c324dfc14d01d0b51f"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00049.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00049.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4478200,
+      "n_points": 223910,
+      "sha256": "97ccac094212e380e607cd2d3defe04fc81e0c69a53cdcc967a4760556888919"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00074.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00074.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4419300,
+      "n_points": 220965,
+      "sha256": "8bc5c0ebd66f686c127f4173eac94500b16e148a12698dfb0515e8b7c621b698"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00099.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00099.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4398340,
+      "n_points": 219917,
+      "sha256": "14f128c94ec85dcaa20b3312ff54046f6774f8c6848822ce0b3c79fa9d33a58f"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00124.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00124.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4385020,
+      "n_points": 219251,
+      "sha256": "e3b1b2ee7f6447453f43cb834be8ca3d694ba6007174cb7d1fbe14b8fc711934"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00149.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00149.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4402940,
+      "n_points": 220147,
+      "sha256": "9b84584f5b99f9b4763df0307418c3f3e17f9eeba260fe71840bbef1c8193558"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v1__6c6df264-43e9-48c3-94f7-60c938e0ff20__00174.pcd.bin",
+      "db": "db_j6gen2_v1",
+      "uuid": "6c6df264-43e9-48c3-94f7-60c938e0ff20",
+      "frame": "00174.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4400220,
+      "n_points": 220011,
+      "sha256": "d9edd9289aa9f0160234cb85dab94e709b769b35dab20cfe1091a51c5b520307"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00000.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5914680,
+      "n_points": 295734,
+      "sha256": "0e533ad782f9085b4f64b71cdbacf9681b3b6d591bcf8588a05fb6875a58356a"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00024.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00024.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5918380,
+      "n_points": 295919,
+      "sha256": "26832b28ff3ee255d17e2ed86cce80b47c4199c7ba98513bafc47bd24ae0eff4"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00049.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00049.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5912760,
+      "n_points": 295638,
+      "sha256": "06354c46ed79072b5a855b24a254f446ca085177b8d1b37feb85906928762cbc"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00074.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00074.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5848140,
+      "n_points": 292407,
+      "sha256": "7e529453d814b6cee5ee8af197ba6d4b493584a498ba988b2512787556283a72"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00099.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00099.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5839820,
+      "n_points": 291991,
+      "sha256": "4d0b92011b8f7353de0e4187f4faf1e8a57e99e4420bb0c6d374db40c822d962"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00123.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00123.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5977880,
+      "n_points": 298894,
+      "sha256": "7ba873a41a9fb4e88d6626fd2a2a4d0bb11eabefbcc72d042bce1baccb597d2c"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00148.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00148.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 6045100,
+      "n_points": 302255,
+      "sha256": "a1c0f77ed71f461f666c00fc3358e20ad6172bbe296c7ba2a3426b0aa90125d9"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v2__86d51f41-b9c3-4cf0-9d7c-33f6ab47768d__00173.pcd.bin",
+      "db": "db_j6gen2_v2",
+      "uuid": "86d51f41-b9c3-4cf0-9d7c-33f6ab47768d",
+      "frame": "00173.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 6181260,
+      "n_points": 309063,
+      "sha256": "d2d7f03aae262feb5931424bbed887b90f081ceba929f38e9f381f60bfa89ad2"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00000.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5448040,
+      "n_points": 272402,
+      "sha256": "9032ac5319ee7ccdfa1a4e0414bf4707db0a8c305f7eb357b1cc550f646f943d"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00074.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00074.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5531320,
+      "n_points": 276566,
+      "sha256": "4db5249197786c5c28ff0196a06f49e4c2cd915e82d26b163a3eebb294f2834f"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00149.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00149.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5527280,
+      "n_points": 276364,
+      "sha256": "3bcf01315b32f9c67a9cd846c0c9235598ada414e589fff510ff84c5c642fb03"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00224.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00224.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5544960,
+      "n_points": 277248,
+      "sha256": "4956692d21a0870320b223d05d8bd01c9d1514cb02647a6fcb387745caad0e34"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00299.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00299.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5547460,
+      "n_points": 277373,
+      "sha256": "144fcfe5fbec7296c5c93162625014cbaabb8ffc9856dd295e71e7fbb3c73214"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00374.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00374.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5560640,
+      "n_points": 278032,
+      "sha256": "c24ef5fa44f7ddbec6d30f569f4571e088ffab5f3aec7eb11740c2980b487038"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00449.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00449.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5565780,
+      "n_points": 278289,
+      "sha256": "530249f2f6b47228f5995e136b032d9edf6bc076e3157e9951d676c167e280a7"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v3__691a503f-3c8d-4ae3-a973-9a278338a7fc__00524.pcd.bin",
+      "db": "db_j6gen2_v3",
+      "uuid": "691a503f-3c8d-4ae3-a973-9a278338a7fc",
+      "frame": "00524.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5474280,
+      "n_points": 273714,
+      "sha256": "296ab8fd7beeae8093420af93f1797285dcd8652cd554aca010c840a0a6be3c5"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00000.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5846480,
+      "n_points": 292324,
+      "sha256": "6492b5b701e4d88191e8a313fa30fe439eb7b568f4c64c4afb82e38cb8b60525"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00023.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00023.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5839480,
+      "n_points": 291974,
+      "sha256": "abdeac98218cd83768a97c6edd95289559ac0d39e13d42b59c0fcbea480b2c90"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00046.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00046.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5842200,
+      "n_points": 292110,
+      "sha256": "9528ad03bf58184d3be7b59f35802f4899e058afe00dcbca0928a9d70278aaa5"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00070.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00070.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5839960,
+      "n_points": 291998,
+      "sha256": "10e8ae869eeb6046c84213f2596523e5947652a25120940dd71d74d74d766873"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00093.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00093.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5804040,
+      "n_points": 290202,
+      "sha256": "03ddd0f71f8ff8d57898d874b3c9f19894fc2c12a804f164e9a23827e3b0a912"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00116.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00116.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5812280,
+      "n_points": 290614,
+      "sha256": "c2d885e3e7b97d8c4143e1dda3c408d3424229f389e771cf02d00aa956c8cb07"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00140.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00140.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5849820,
+      "n_points": 292491,
+      "sha256": "84a0c9746ae8ab0e5b5ba9715820498cffc2103a8174007d949e4cad46f30711"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v4__ad92187b-8018-4355-b13f-c14cbcb490ec__00163.pcd.bin",
+      "db": "db_j6gen2_v4",
+      "uuid": "ad92187b-8018-4355-b13f-c14cbcb490ec",
+      "frame": "00163.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5851020,
+      "n_points": 292551,
+      "sha256": "d28416f9f003003706b0ab79329fc210bd04ea1d05b345cd536a9cc1d286e740"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00000.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5729980,
+      "n_points": 286499,
+      "sha256": "b55ceaa9c0673564c6320a87eb5dbbc06713be040e8a56beef9c134ac95e3ca1"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00022.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00022.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5731120,
+      "n_points": 286556,
+      "sha256": "da1083824d5fde6102e7f5501a5f7476f634ba3759100049eea1fcfde2534de7"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00044.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00044.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5713960,
+      "n_points": 285698,
+      "sha256": "1d8a90f66664638bda01913672a6de099fbc74b3f0d6c35fde96b7c98eebcfd7"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00067.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00067.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5714740,
+      "n_points": 285737,
+      "sha256": "121e49f6933716e3c1ba59ec027a01896526256416bf22a2651c28cdceb53b7f"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00089.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00089.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5744640,
+      "n_points": 287232,
+      "sha256": "81246c42e4d5afb6528966478d83c2ab3805043e49c09cf5bdfaa4f76ffe21c4"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00111.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00111.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5745840,
+      "n_points": 287292,
+      "sha256": "43a01b3e4848005744eb212068c0a9ba7c432272fbc1d2668292c2d64f911a42"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00134.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00134.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5737220,
+      "n_points": 286861,
+      "sha256": "f7acada9ff0a7fb09b39f003c1b5651d2852c5b327d06a092be18894fd83c687"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v5__150162ff-19fb-49ae-a368-fad96dd03c8d__00156.pcd.bin",
+      "db": "db_j6gen2_v5",
+      "uuid": "150162ff-19fb-49ae-a368-fad96dd03c8d",
+      "frame": "00156.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5724000,
+      "n_points": 286200,
+      "sha256": "8c423d32b7deeae65db614ae6dad63ef678eb8c1466abde139ea69d85e743700"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00000.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5807660,
+      "n_points": 290383,
+      "sha256": "c1cb5760c82ce8824745097bf1a13de29e6e4893653c8770098ba1fdfb10de1f"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00029.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00029.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5846940,
+      "n_points": 292347,
+      "sha256": "be43ae3b771d54b45c4ce5e0aa8eb47e0328dbc4082da1f33c7064fe0000f97b"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00058.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00058.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5864160,
+      "n_points": 293208,
+      "sha256": "9ba04c869e67c2f326a5ecb4adc283395c4d25378c8a03220e2274644af14ff6"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00087.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00087.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 6023780,
+      "n_points": 301189,
+      "sha256": "ef28acbb5145a5d9bed18f7e11fd719348c35690b6678cb204e9eccca636d66c"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00117.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00117.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5960260,
+      "n_points": 298013,
+      "sha256": "820878a65e561e34f98bc4a09589810624b93a6f9ffd8f7a0a9f20520af318c7"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00146.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00146.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5895700,
+      "n_points": 294785,
+      "sha256": "2caaaf1ce0a3469e742666e74626b48638f242e86e771d80e53effb9be142801"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00175.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00175.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5815260,
+      "n_points": 290763,
+      "sha256": "b0ba9e6afe9de98a10b8b6aaf91781bc87c2ff00029057686767557f472cf437"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v6__9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75__00204.pcd.bin",
+      "db": "db_j6gen2_v6",
+      "uuid": "9c15482a-2277-4e7d-ad2e-7f8ed1dd0c75",
+      "frame": "00204.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5819260,
+      "n_points": 290963,
+      "sha256": "3134b3f8caf8bb2f11b62b16352de6b2cd3459fbe8f099708ccbc7f12083c067"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00000.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5182860,
+      "n_points": 259143,
+      "sha256": "467aa35119f7f8f03daca0dd4f2f9ffbab341f035f5f625617fe90cf7c7e90b1"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00072.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00072.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5150140,
+      "n_points": 257507,
+      "sha256": "60f3effe9df1fe9bf6fcf9304ad0eeb35c65fb0f881fde45026115ed116c3800"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00144.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00144.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5606540,
+      "n_points": 280327,
+      "sha256": "eb90cb619b97e6ff37eadee9b735c91e5cf07171d0ff1bbc6a522d2fd5efa177"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00216.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00216.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5501080,
+      "n_points": 275054,
+      "sha256": "a84c217a610ffdde1f1e3a1e42a5bbbbcae183349e764a1a263202658ac4f598"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00288.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00288.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5470340,
+      "n_points": 273517,
+      "sha256": "aab7e4f5078869b443bbac947a67bc0ca4be74c78a4c02764b296ebb7d9334c0"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00360.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00360.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5598240,
+      "n_points": 279912,
+      "sha256": "fbae9b391905f9d7e01b763a205b80007fa25157ec90c7c38e0233b4adfb6c6e"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00432.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00432.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5445740,
+      "n_points": 272287,
+      "sha256": "c0a95bd776614c4908551a05068fb3cf6fa82e9bedd60dffe68cec79f305452a"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v7__748a439c-79a6-461a-98d7-1feb2bcc7c32__00504.pcd.bin",
+      "db": "db_j6gen2_v7",
+      "uuid": "748a439c-79a6-461a-98d7-1feb2bcc7c32",
+      "frame": "00504.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5442520,
+      "n_points": 272126,
+      "sha256": "53a334616d30229e4d02d2547f3e9338d54c53ca4cb31d5fc1b840a24803f1a8"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00000.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4026240,
+      "n_points": 201312,
+      "sha256": "a6a2e8e892dc18960a3cc0a82a8a1a39cbb779e11cf447e1d24f6fd42767a23e"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00022.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00022.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4025640,
+      "n_points": 201282,
+      "sha256": "9117da468d603eba4ba248427267ed5738b46b7b76e502a86cad7eed95e8bee6"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00044.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00044.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4025660,
+      "n_points": 201283,
+      "sha256": "3983d32f038852dd56b12680b52e5f97f19c01093fe4ffa6d9f0f1c0960dfc01"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00067.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00067.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4034540,
+      "n_points": 201727,
+      "sha256": "e1418ab39835aa9af8f14272f9266bf4ff4fae5795fe6754a42d278c978b1b45"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00089.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00089.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4039220,
+      "n_points": 201961,
+      "sha256": "c7b7e31324353ca8f0c5a123d8204fbbff59f7988b51dd01da77a6c97aee7de9"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00111.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00111.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4034740,
+      "n_points": 201737,
+      "sha256": "34e52d53f9ce9b2ba7245464378609bfae0ebf1fd58ebaa404d354e014c5fa83"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00134.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00134.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4034820,
+      "n_points": 201741,
+      "sha256": "16f4b647e0046267dcfdd3ed16651c7677020bac60d4d40d3e5e8a58525064a6"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_j6gen2_v8__1511a7b3-3f4a-490a-beb2-e0cf99120273__00156.pcd.bin",
+      "db": "db_j6gen2_v8",
+      "uuid": "1511a7b3-3f4a-490a-beb2-e0cf99120273",
+      "frame": "00156.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 4018800,
+      "n_points": 200940,
+      "sha256": "6945081f608319b044ed7c3df10ec82af497b80f37655f3fab7033a82dc20e4c"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00000.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7721420,
+      "n_points": 386071,
+      "sha256": "cd61d963a1bb9297df7a7a7b8119a39a3df3e3143998d01f8083bcd63ab05a75"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00074.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00074.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7653340,
+      "n_points": 382667,
+      "sha256": "ef65c37b1ff58494656e5f78576809592123ded59bab9cd9a8a2fcf3753587c3"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00148.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00148.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7874040,
+      "n_points": 393702,
+      "sha256": "ba0509775a14808767a4709f76e56378426ec6de7092ccb4db50f95e5a5a15d5"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00222.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00222.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7587000,
+      "n_points": 379350,
+      "sha256": "bc71db3e1c9d93b9829c72735deb00a7950a419135cce0de09468d51aa5b7b68"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00296.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00296.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8524000,
+      "n_points": 426200,
+      "sha256": "664d94a01746cc2600bee5f1c40804e7e6d41802b80d909fa590354a9367f34a"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00370.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00370.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7923420,
+      "n_points": 396171,
+      "sha256": "4c3028cba81bea257bb3a1c4dbe5025c6e9921ac18f8f04780fb144c4ccff785"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00444.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00444.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7958340,
+      "n_points": 397917,
+      "sha256": "4599974ac9cf404d120db0124ac249724f4b5694e3bf59c30c4fc75cfcdf647e"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__e63f7182-d245-43f0-a270-7c36df81e262__00518.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "e63f7182-d245-43f0-a270-7c36df81e262",
+      "frame": "00518.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7873580,
+      "n_points": 393679,
+      "sha256": "e2c1f5a5f91f20a3a1a6138bf79159c55d59bf86eb719458bb9890d9a6f54a80"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00000.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8215920,
+      "n_points": 410796,
+      "sha256": "d344ea233c236c9256874d93dd08c1bf0fa66ebc4cc550db3e1c6fca8b627930"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00073.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00073.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8210100,
+      "n_points": 410505,
+      "sha256": "469dd11481df8c879eed6312ac4ed7a801b76a728f926ef956c3c52ce377a68b"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00146.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00146.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8149380,
+      "n_points": 407469,
+      "sha256": "bf5cbabeea481dff7a476d52776c824b82b0b414c7617a264e70d54ba486d286"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00219.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00219.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8174760,
+      "n_points": 408738,
+      "sha256": "25774aeff9d0bc6e97c4b30f4ebdcea89b7da4dad3a8243d2fdc1e71a9fe3c8e"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00293.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00293.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8120360,
+      "n_points": 406018,
+      "sha256": "de1257f2c7e5d3807db926da6e7657d844cdf10bc7669fb3b310741945215a5b"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00366.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00366.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7764620,
+      "n_points": 388231,
+      "sha256": "496956e9b1c80e745ea6c6beee6a4f578f06a98fbc880bf6ebbd65b92b9d8164"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00439.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00439.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8498880,
+      "n_points": 424944,
+      "sha256": "f50613fc21d1a94c15d75d69113cfc3b71260b5cd13b8ac888ddf8623562ecf0"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__1e57face-9486-4507-a505-8b423400cf76__00512.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "1e57face-9486-4507-a505-8b423400cf76",
+      "frame": "00512.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8161720,
+      "n_points": 408086,
+      "sha256": "6f047d1c848e31ec311bf8fd7a0b064dfff248a5e78ff2a6e00f3cbf5701b98e"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00000.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00000.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8086560,
+      "n_points": 404328,
+      "sha256": "ba5bc9669f0e043fd3f29381b0b4763cf1e9cfa3000c71cd45a33304c52968a2"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00074.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00074.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8090140,
+      "n_points": 404507,
+      "sha256": "d840c2e42835dfcc06066fa55c42639b645cf91e82603e4580d6c606c24783b5"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00148.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00148.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8190780,
+      "n_points": 409539,
+      "sha256": "f32a808967c4d5aa4ca84d961e5fb58dc66cd0ab3b696781d33813f6ca27f62b"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00223.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00223.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 8002980,
+      "n_points": 400149,
+      "sha256": "95770fdfed9688f91306971529e722b69fdf0a88cba848b6b2c1af54a6e9fb41"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00297.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00297.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 6402620,
+      "n_points": 320131,
+      "sha256": "61322f19ba15919dac24ad485a0fcf4a6928941874c8110a8b5382f6b485cd9e"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00371.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00371.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5438320,
+      "n_points": 271916,
+      "sha256": "12b46c1798765cb4f46e727649d64e315a138acbe7eee1c5b4cc243f35a8b3dd"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00446.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00446.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 5959240,
+      "n_points": 297962,
+      "sha256": "5fd870a7e5f6d3209f7ec4423940b7e1014c20e1242b7436c45d954ce3f644a3"
+    },
+    {
+      "local": "/home/maxschmeller/.cache/t4pack-bench/frames/db_jpntaxigen2_v1__73903468-359e-4249-8801-daf133a11189__00520.pcd.bin",
+      "db": "db_jpntaxigen2_v1",
+      "uuid": "73903468-359e-4249-8801-daf133a11189",
+      "frame": "00520.pcd.bin",
+      "num_pts_feats": 5,
+      "size": 7262100,
+      "n_points": 363105,
+      "sha256": "91db8b508188577d9839fe27cf22cb6e059cff747eba5d806ad5f458d6dfdcfa"
+    }
+  ]
+}
