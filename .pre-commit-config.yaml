@@ -32,6 +32,9 @@ repos:
     rev: v4.0.0-alpha.8
     hooks:
       - id: prettier
+        # Build output of benchmarks/lidar_pack/{build_report,export_standalone}.py.
+        # Reformatting these would make the committed files differ from what the build emits.
+        exclude: ^benchmarks/lidar_pack/(report|t4pack-benchmark)\.html$
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.6.8

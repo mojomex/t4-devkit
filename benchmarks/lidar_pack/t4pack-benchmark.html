@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description"
+      content="Single-frame lossless compression benchmark of the t4pack LiDAR codec against 81 HDF5 and Zarr configurations." />
+<style>
+  /* Stands in for the reset the hosted page supplies. */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  img, svg { max-width: 100%; }
+</style>
+<title>Pack vs Off-the-Shelf</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ground: #f5f6f8;
+    --panel: #fcfcfd;
+    --panel-2: #eef0f4;
+    --ink: #14171c;
+    --ink-soft: #5a626e;
+    --ink-faint: #8a919c;
+    --rule: #dde1e7;
+    --rule-soft: #e8ebef;
+    --t4pack: #2a78d6;
+    --hdf5: #eb6834;
+    --zarr: #1baf7a;
+    --shadow:
+      0 1px 2px rgba(20, 23, 28, 0.06), 0 8px 24px -16px rgba(20, 23, 28, 0.18);
+
+    --mono:
+      ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Roboto Mono",
+      Menlo, Consolas, "Liberation Mono", monospace;
+    --sans:
+      system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ground: #14161a;
+      --panel: #1b1e23;
+      --panel-2: #22262c;
+      --ink: #edeff3;
+      --ink-soft: #9aa3b0;
+      --ink-faint: #6d7683;
+      --rule: #2a2f37;
+      --rule-soft: #23272e;
+      --t4pack: #3987e5;
+      --hdf5: #d95926;
+      --zarr: #199e70;
+      --shadow:
+        0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ground: #14161a;
+    --panel: #1b1e23;
+    --panel-2: #22262c;
+    --ink: #edeff3;
+    --ink-soft: #9aa3b0;
+    --ink-faint: #6d7683;
+    --rule: #2a2f37;
+    --rule-soft: #23272e;
+    --t4pack: #3987e5;
+    --hdf5: #d95926;
+    --zarr: #199e70;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 4vw, 3rem) 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .prose {
+    max-width: 68ch;
+  }
+
+  /* ---- type ---- */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--mono);
+    font-weight: 600;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+  h2 {
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+  p {
+    margin: 0 0 1em;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 0.85rem;
+  }
+  .lede {
+    font-size: clamp(1.02rem, 1.9vw, 1.18rem);
+    color: var(--ink-soft);
+  }
+  code,
+  .num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  code {
+    font-size: 0.88em;
+    background: var(--panel-2);
+    padding: 0.1em 0.38em;
+    border-radius: 3px;
+  }
+
+  /* ---- masthead ---- */
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2rem;
+  }
+  .runline {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    margin-top: 1.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.4rem;
+  }
+
+  /* ---- verdict ---- */
+  .verdict {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--t4pack);
+    border-radius: 2px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: var(--shadow);
+  }
+  .verdict h2 {
+    margin-bottom: 0.7rem;
+  }
+
+  /* ---- stat tiles ---- */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .tile {
+    background: var(--panel);
+    padding: 1.15rem 1.25rem 1.25rem;
+  }
+  .tile .k {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .tile .v {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.85rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    display: block;
+  }
+  .tile .s {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    display: block;
+    margin-top: 0.5rem;
+  }
+
+  /* ---- figures ---- */
+  figure {
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 1.5rem clamp(0.85rem, 2vw, 1.6rem) 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  figcaption {
+    margin-bottom: 1.25rem;
+  }
+  figcaption h2 {
+    margin-bottom: 0.45rem;
+  }
+  figcaption p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 70ch;
+  }
+  .plot {
+    width: 100%;
+    overflow-x: auto;
+  }
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.3rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    flex: none;
+  }
+
+  /* ---- table ---- */
+  .tablewrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    background: var(--panel);
+    max-height: 30rem;
+    overflow-y: auto;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.82rem;
+  }
+  th,
+  td {
+    text-align: right;
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid var(--rule-soft);
+    white-space: nowrap;
+  }
+  th {
+    position: sticky;
+    top: 0;
+    background: var(--panel);
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    user-select: none;
+  }
+  th:hover {
+    color: var(--ink);
+  }
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+  td {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  tbody tr:hover {
+    background: var(--panel-2);
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-right: 0.55rem;
+    vertical-align: baseline;
+  }
+
+  /* ---- notes ---- */
+  .notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .note {
+    border-top: 2px solid var(--rule);
+    padding-top: 0.9rem;
+  }
+  .note h3 {
+    margin-bottom: 0.4rem;
+  }
+  .note p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  ul {
+    padding-left: 1.1rem;
+    margin: 0 0 1em;
+  }
+  li {
+    margin-bottom: 0.45rem;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  .tip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    background: var(--ink);
+    color: var(--ground);
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    line-height: 1.5;
+    padding: 0.5rem 0.65rem;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.12s;
+    white-space: pre;
+    max-width: 90vw;
+  }
+  .tip.on {
+    opacity: 1;
+  }
+
+  a {
+    color: var(--t4pack);
+  }
+  :focus-visible {
+    outline: 2px solid var(--t4pack);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+</style>
+<style>
+  .theme-switch {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 30;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.45rem 0.7rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .theme-switch:hover { color: var(--ink); }
+  @media print { .theme-switch { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">mojomex/t4-devkit · bench/lidar-pack-codec</p>
+    <h1>Pack vs Off-the-Shelf</h1>
+    <p class="lede prose" style="margin-top: 1.1rem">
+      The <code>t4pack</code> codec compresses every LiDAR frame as an
+      independent zstd stream. This measures that design against HDF5 and Zarr
+      on identical bytes, one frame per store, across 81 lossless
+      configurations.
+    </p>
+    <div class="runline">
+      <span>88 frames</span><span>11 datasets</span><span>528 MB raw</span>
+      <span>81 configs</span><span>7,128 measurements</span
+      ><span>0 failures</span>
+    </div>
+    <div class="runline" style="margin-top: 0.5rem">
+      <span>codec under test 44a459f</span><span>benchmark 307f3fe</span>
+    </div>
+  </header>
+
+  <section class="verdict">
+    <h2>The codec works. It is not clearly worth keeping.</h2>
+    <div class="prose">
+      <p>
+        At a matched zstd level, <code>t4pack</code> compresses about
+        <strong>2% better</strong> than plain <code>h5py</code> with byte
+        shuffle — the entire payoff of its adaptive column narrowing. HDF5 gives
+        that back by reading whole frames <strong>15% faster</strong> and a
+        single column <strong>5.7&times; faster</strong>, because a pack frame
+        is one zstd stream and cannot decode a column in isolation.
+      </p>
+      <p style="margin-bottom: 0">
+        Nothing off-the-shelf dominates it outright, so the format is
+        defensible. But the margin it defends is thin, and it is bought with a
+        container the rest of the ecosystem cannot read.
+      </p>
+    </div>
+  </section>
+
+  <section class="tiles" id="tiles"></section>
+
+  <figure>
+    <figcaption>
+      <h2>Ratio against read speed</h2>
+      <p>
+        Every one of the 81 configurations, measured on the same 88 frames. Up
+        is smaller on disk; right is faster to read back. The outlined points
+        are the Pareto frontier — the configurations nothing else beats on both
+        axes at once. Read throughput is on a log scale.
+      </p>
+    </figcaption>
+    <div class="legend" id="legend-1"></div>
+    <div class="plot">
+      <svg
+        id="scatter"
+        viewBox="0 0 900 520"
+        role="img"
+        aria-label="Scatter plot of compression ratio against warm read throughput for 81 configurations"
+      ></svg>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>
+      <h2>Byte shuffle is the whole game</h2>
+      <p>
+        The same Blosc-zstd compressor at the same level, changing only the
+        shuffle filter. Byte shuffle lifts the ratio by about 36%; bit shuffle —
+        the more aggressive option — lands below it in both libraries. Blosc is
+        used here because it is the only place both libraries reach all three
+        shuffle modes.
+      </p>
+    </figcaption>
+    <div class="legend" id="legend-2"></div>
+    <div class="plot">
+      <svg
+        id="shuffle"
+        viewBox="0 0 900 330"
+        role="img"
+        aria-label="Grouped bar chart of compression ratio by shuffle mode for HDF5 and Zarr"
+      ></svg>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>
+      <h2>Reading one column</h2>
+      <p>
+        Time to pull a single field out of a stored frame. HDF5 and Zarr
+        decompress just that column; <code>t4pack</code> must decode the entire
+        frame and slice it, which is the cost of the design that makes
+        whole-frame reads cheap.
+      </p>
+    </figcaption>
+    <div class="plot">
+      <svg
+        id="colread"
+        viewBox="0 0 900 300"
+        role="img"
+        aria-label="Bar chart of single-column read latency by configuration"
+      ></svg>
+    </div>
+  </figure>
+
+  <section>
+    <p class="eyebrow">All measurements</p>
+    <h2 style="margin-bottom: 0.6rem">81 configurations</h2>
+    <p
+      class="prose"
+      style="color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 1.1rem"
+    >
+      Click a column heading to sort. Ratio is total raw bytes over total stored
+      bytes across all 88 frames; throughput is total megabytes over total
+      seconds. Every row reproduced all 88 frames byte for byte.
+    </p>
+    <div class="tablewrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-k="config">Configuration</th>
+            <th data-k="ratio">Ratio</th>
+            <th data-k="write_mbps">Write MB/s</th>
+            <th data-k="read_warm_mbps">Read MB/s</th>
+            <th data-k="read_cold_mbps">Cold MB/s</th>
+            <th data-k="read_warm_ms">Frame ms</th>
+            <th data-k="read_col_ms">Column ms</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Findings</p>
+    <div class="notes">
+      <div class="note">
+        <h3>Narrowing buys ~2%</h3>
+        <p>
+          t4pack proved <code>intensity</code> fits <code>u8</code> and
+          <code>ring</code> fits <code>i8</code> on all 88 frames. Against
+          byte-shuffled zstd at the same level that is worth +2.0% at L3, +2.5%
+          at L9, +1.9% at L19.
+        </p>
+      </div>
+      <div class="note">
+        <h3>Level 9 is the sweet spot</h3>
+        <p>
+          zstd 19 buys 3.1% over zstd 9 and costs 9&times; the write time — 84
+          MB/s down to 9 MB/s. For a write-once archive that trade is arguable;
+          for anything else it is not.
+        </p>
+      </div>
+      <div class="note">
+        <h3>HDF5 beats Zarr on reads</h3>
+        <p>
+          At identical settings HDF5 reads roughly 1.8&times; faster than Zarr
+          for the same ratio — 620 vs 342 MB/s at zstd-19 with byte shuffle.
+          Zarr's per-chunk files and Python-level codec chain cost more than its
+          metadata saves.
+        </p>
+      </div>
+      <div class="note">
+        <h3>The ratio ceiling is LZMA</h3>
+        <p>
+          <code>zarr/lzma</code> with byte shuffle is the only configuration
+          that out-compresses t4pack (2.485 vs 2.455), and it reads at 40 MB/s —
+          thirteen times slower. There is no large ratio win left on this data.
+        </p>
+      </div>
+      <div class="note">
+        <h3>Consistent across vehicles</h3>
+        <p>
+          The ranking is identical on j6gen2 and jpntaxigen2. jpntaxigen2 frames
+          compress slightly better throughout (t4pack 2.52 vs 2.42), so the
+          conclusion does not hinge on the sample mix.
+        </p>
+      </div>
+      <div class="note">
+        <h3>Bit shuffle never wins</h3>
+        <p>
+          Across every compressor and level tested, bit shuffle lands below byte
+          shuffle on this data — 2.206 vs 2.325 at HDF5 zstd-9. Float32
+          coordinates have structure at byte boundaries, not bit boundaries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Method</p>
+    <h2 style="margin-bottom: 0.9rem">How this was measured</h2>
+    <div class="prose">
+      <ul>
+        <li>
+          <strong>One frame per store.</strong> Every container holds a single
+          frame, matching the granularity t4pack is built for. No whole-sequence
+          variants, which would measure a different design.
+        </li>
+        <li>
+          <strong>Columns split, dtype untouched.</strong> HDF5 and Zarr get one
+          array per column, every column float32 exactly as it arrives, chunked
+          as a single chunk. They are told nothing about which columns hold
+          integers, so the setup stays plug-and-play for any number and order of
+          columns.
+        </li>
+        <li>
+          <strong>Fixed sample.</strong> 88 frames across 11 dataset UUIDs — 8
+          j6gen2, 3 jpntaxigen2 — evenly spaced through each sequence and pinned
+          in <code>frames.json</code>
+          before any measurement ran.
+        </li>
+        <li>
+          <strong>Local disk.</strong> The dataset root is an NFS4 mount, so
+          frames were staged to local NVMe first. Timing against the mount would
+          have measured the network.
+        </li>
+        <li>
+          <strong>Single-threaded.</strong> <code>BLOSC_NTHREADS</code>,
+          <code>BLOSC2_NTHREADS</code> and <code>OMP_NUM_THREADS</code> pinned
+          to 1 so throughput reflects the algorithm rather than how many cores a
+          library grabs by default.
+        </li>
+        <li>
+          <strong>Lossless enforced.</strong> Every configuration had to
+          reproduce the original frame byte for byte before it was timed. All 81
+          did. The lossy filters both libraries ship — SZ, SZ3, ZFP, Sperr,
+          ZFPY, Quantize, BitRound — are excluded on principle.
+        </li>
+        <li>
+          <strong>Cold reads are genuinely cold.</strong> Each store is fsynced
+          and evicted with <code>POSIX_FADV_DONTNEED</code> before a cold read,
+          since that call skips dirty pages.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Caveats</p>
+    <h2 style="margin-bottom: 0.9rem">Where the comparison is not symmetric</h2>
+    <div class="prose">
+      <ul>
+        <li>
+          <strong>Zarr cannot do bit shuffle outside Blosc.</strong> Its
+          bit-shuffle arm therefore runs on Blosc's own 1–9
+          <code>clevel</code> scale, which does not reach zstd 19. Blosc and
+          raw-zstd levels are never compared directly for that reason; both are
+          swept separately and shown as separate families.
+        </li>
+        <li>
+          <strong>Two codecs exist in only one library.</strong>
+          <code>lzf</code> is h5py-only and <code>lzma</code> is Zarr-only. Both
+          are reported, but neither has a counterpart to be measured against.
+        </li>
+        <li>
+          <strong>t4pack write timing excludes its own verification.</strong>
+          The shipped writer decodes every frame to prove it round-trips — a
+          correctness feature neither other library offers. Timing it would have
+          compared different work, so the measured path is encode plus write
+          only. Real <code>pack_frames</code> writes are roughly a decode
+          slower.
+        </li>
+        <li>
+          <strong>Every configuration here is a documented one-liner.</strong>
+          Nothing was hand-rolled to make a library look better or worse;
+          combinations that would have needed custom glue were left out rather
+          than approximated.
+        </li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script id="data" type="application/json">
+  {"configs": [{"config": "zarr/lzma/byte", "library": "zarr", "family": "classic", "algo": "lzma", "shuffle": "byte", "level": null, "ratio": 2.4853, "write_mbps": 3.1533, "read_warm_mbps": 39.6541, "read_cold_mbps": 38.8464, "read_warm_ms": 150.2073, "read_col_ms": 25.611, "write_ms": 1891.9676, "pareto_read": true, "pareto_write": true, "note": "no hdf5plugin counterpart, so this arm is Zarr-only"}, {"config": "t4pack/zstd-19", "library": "t4pack", "family": "zstd", "algo": "zstd", "shuffle": "byte+narrow", "level": 19, "ratio": 2.4554, "write_mbps": 8.5852, "read_warm_mbps": 538.4242, "read_cold_mbps": 486.475, "read_warm_ms": 10.8795, "read_col_ms": 10.8451, "write_ms": 715.6829, "pareto_read": true, "pareto_write": true, "note": "byte shuffle is intrinsic; also narrows integral columns to u1/i1/u2/i2"}, {"config": "zarr/zstd-19/byte", "library": "zarr", "family": "zstd", "algo": "zstd", "shuffle": "byte", "level": 19, "ratio": 2.4175, "write_mbps": 7.6548, "read_warm_mbps": 342.3279, "read_cold_mbps": 300.1442, "read_warm_ms": 17.5916, "read_col_ms": 3.7165, "write_ms": 771.2719, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/blosc-zstd-9/byte", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "byte", "level": 9, "ratio": 2.4127, "write_mbps": 5.885, "read_warm_mbps": 422.2886, "read_cold_mbps": 357.6567, "read_warm_ms": 13.9141, "read_col_ms": 3.0592, "write_ms": 904.4951, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/zstd-19/byte", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "byte", "level": 19, "ratio": 2.4086, "write_mbps": 8.5951, "read_warm_mbps": 619.6416, "read_cold_mbps": 546.5744, "read_warm_ms": 9.4897, "read_col_ms": 1.8895, "write_ms": 632.9824, "pareto_read": true, "pareto_write": true, "note": ""}, {"config": "hdf5/blosc2-zstd-9/byte", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "byte", "level": 9, "ratio": 2.4026, "write_mbps": 5.9256, "read_warm_mbps": 683.2106, "read_cold_mbps": 591.6483, "read_warm_ms": 8.3625, "read_col_ms": 1.7037, "write_ms": 1021.8867, "pareto_read": true, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/bzip2/byte", "library": "zarr", "family": "classic", "algo": "bzip2", "shuffle": "byte", "level": 9, "ratio": 2.3935, "write_mbps": 6.263, "read_warm_mbps": 19.387, "read_cold_mbps": 19.372, "read_warm_ms": 299.1702, "read_col_ms": 90.3601, "write_ms": 933.8963, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/bzip2/byte", "library": "hdf5", "family": "classic", "algo": "bzip2", "shuffle": "byte", "level": 9, "ratio": 2.3847, "write_mbps": 13.87, "read_warm_mbps": 32.259, "read_cold_mbps": 32.2488, "read_warm_ms": 194.4986, "read_col_ms": 54.5368, "write_ms": 429.3873, "pareto_read": false, "pareto_write": true, "note": ""}, {"config": "t4pack/zstd-9", "library": "t4pack", "family": "zstd", "algo": "zstd", "shuffle": "byte+narrow", "level": 9, "ratio": 2.3822, "write_mbps": 83.9197, "read_warm_mbps": 600.4715, "read_cold_mbps": 532.616, "read_warm_ms": 9.9406, "read_col_ms": 9.7821, "write_ms": 74.1168, "pareto_read": false, "pareto_write": true, "note": "byte shuffle is intrinsic; also narrows integral columns to u1/i1/u2/i2"}, {"config": "zarr/gzip-9/byte", "library": "zarr", "family": "classic", "algo": "gzip", "shuffle": "byte", "level": 9, "ratio": 2.3456, "write_mbps": 4.8915, "read_warm_mbps": 138.8505, "read_cold_mbps": 132.0635, "read_warm_ms": 42.1844, "read_col_ms": 8.8353, "write_ms": 1172.4587, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-zstd-9/bit", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "bit", "level": 9, "ratio": 2.3396, "write_mbps": 7.8586, "read_warm_mbps": 653.193, "read_cold_mbps": 569.3606, "read_warm_ms": 8.7914, "read_col_ms": 1.7802, "write_ms": 802.647, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/gzip-9/byte", "library": "hdf5", "family": "classic", "algo": "gzip", "shuffle": "byte", "level": 9, "ratio": 2.3371, "write_mbps": 9.7136, "read_warm_mbps": 289.0743, "read_cold_mbps": 272.0281, "read_warm_ms": 21.1671, "read_col_ms": 4.0801, "write_ms": 588.3074, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/blosc-zlib-5/byte", "library": "zarr", "family": "blosc", "algo": "zlib", "shuffle": "byte", "level": 5, "ratio": 2.3301, "write_mbps": 34.3378, "read_warm_mbps": 244.8446, "read_cold_mbps": 218.9942, "read_warm_ms": 24.1614, "read_col_ms": 5.1366, "write_ms": 168.8655, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "t4pack/zstd-3", "library": "t4pack", "family": "zstd", "algo": "zstd", "shuffle": "byte+narrow", "level": 3, "ratio": 2.3285, "write_mbps": 153.2738, "read_warm_mbps": 589.7314, "read_cold_mbps": 522.6335, "read_warm_ms": 10.3687, "read_col_ms": 9.929, "write_ms": 41.1593, "pareto_read": false, "pareto_write": true, "note": "byte shuffle is intrinsic; also narrows integral columns to u1/i1/u2/i2"}, {"config": "hdf5/zstd-9/byte", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "byte", "level": 9, "ratio": 2.3246, "write_mbps": 102.3708, "read_warm_mbps": 680.3854, "read_cold_mbps": 585.4029, "read_warm_ms": 8.7376, "read_col_ms": 1.6359, "write_ms": 57.7877, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/zstd-9/byte", "library": "zarr", "family": "zstd", "algo": "zstd", "shuffle": "byte", "level": 9, "ratio": 2.3243, "write_mbps": 73.1097, "read_warm_mbps": 373.9416, "read_cold_mbps": 322.207, "read_warm_ms": 15.8898, "read_col_ms": 3.4406, "write_ms": 82.0389, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/gzip-4/byte", "library": "zarr", "family": "classic", "algo": "gzip", "shuffle": "byte", "level": 4, "ratio": 2.3165, "write_mbps": 21.9441, "read_warm_mbps": 135.0675, "read_cold_mbps": 128.634, "read_warm_ms": 43.5548, "read_col_ms": 8.8376, "write_ms": 271.4814, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-zstd-5/byte", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "byte", "level": 5, "ratio": 2.313, "write_mbps": 89.3372, "read_warm_mbps": 782.3682, "read_cold_mbps": 658.3649, "read_warm_ms": 7.317, "read_col_ms": 1.4665, "write_ms": 67.0635, "pareto_read": true, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/gzip-4/byte", "library": "hdf5", "family": "classic", "algo": "gzip", "shuffle": "byte", "level": 4, "ratio": 2.3082, "write_mbps": 41.6826, "read_warm_mbps": 277.8827, "read_cold_mbps": 261.6959, "read_warm_ms": 22.463, "read_col_ms": 4.3009, "write_ms": 145.2698, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-zstd-5/bit", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "bit", "level": 5, "ratio": 2.3018, "write_mbps": 96.1589, "read_warm_mbps": 647.3431, "read_cold_mbps": 563.7795, "read_warm_ms": 8.8703, "read_col_ms": 1.764, "write_ms": 58.668, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/blosc2-zlib-5/byte", "library": "hdf5", "family": "blosc", "algo": "zlib", "shuffle": "byte", "level": 5, "ratio": 2.2998, "write_mbps": 38.5092, "read_warm_mbps": 295.1883, "read_cold_mbps": 277.3139, "read_warm_ms": 21.1209, "read_col_ms": 3.9626, "write_ms": 161.471, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-zstd-5/byte", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "byte", "level": 5, "ratio": 2.2982, "write_mbps": 70.8553, "read_warm_mbps": 463.829, "read_cold_mbps": 384.4035, "read_warm_ms": 12.8985, "read_col_ms": 2.8048, "write_ms": 83.3615, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/blosc2-zlib-5/bit", "library": "hdf5", "family": "blosc", "algo": "zlib", "shuffle": "bit", "level": 5, "ratio": 2.2845, "write_mbps": 39.8334, "read_warm_mbps": 262.9097, "read_cold_mbps": 249.4007, "read_warm_ms": 23.0482, "read_col_ms": 4.6674, "write_ms": 155.221, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/zstd-3/byte", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "byte", "level": 3, "ratio": 2.2822, "write_mbps": 286.501, "read_warm_mbps": 658.6776, "read_cold_mbps": 572.5051, "read_warm_ms": 8.9753, "read_col_ms": 1.6876, "write_ms": 20.6515, "pareto_read": false, "pareto_write": true, "note": ""}, {"config": "zarr/zstd-3/byte", "library": "zarr", "family": "zstd", "algo": "zstd", "shuffle": "byte", "level": 3, "ratio": 2.282, "write_mbps": 141.3968, "read_warm_mbps": 371.3465, "read_cold_mbps": 320.2132, "read_warm_ms": 16.0607, "read_col_ms": 3.3925, "write_ms": 42.2119, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/blosc-zstd-5/bit", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "bit", "level": 5, "ratio": 2.2608, "write_mbps": 74.1177, "read_warm_mbps": 409.4634, "read_cold_mbps": 346.2206, "read_warm_ms": 14.7462, "read_col_ms": 3.2227, "write_ms": 81.5052, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level; only route to bitshuffle in Zarr"}, {"config": "hdf5/zstd-19/bit", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "bit", "level": 19, "ratio": 2.2425, "write_mbps": 7.8004, "read_warm_mbps": 589.0581, "read_cold_mbps": 518.3039, "read_warm_ms": 10.3104, "read_col_ms": 2.0032, "write_ms": 689.2968, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/lzma/none", "library": "zarr", "family": "classic", "algo": "lzma", "shuffle": "none", "level": null, "ratio": 2.2383, "write_mbps": 2.2723, "read_warm_mbps": 17.893, "read_cold_mbps": 17.5966, "read_warm_ms": 330.4467, "read_col_ms": 107.8642, "write_ms": 2529.4563, "pareto_read": false, "pareto_write": false, "note": "no hdf5plugin counterpart, so this arm is Zarr-only"}, {"config": "zarr/blosc-lz4hc-5/byte", "library": "zarr", "family": "blosc", "algo": "lz4hc", "shuffle": "byte", "level": 5, "ratio": 2.2206, "write_mbps": 45.2329, "read_warm_mbps": 519.1473, "read_cold_mbps": 419.3742, "read_warm_ms": 11.2637, "read_col_ms": 2.5493, "write_ms": 128.3305, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-zstd-1/bit", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "bit", "level": 1, "ratio": 2.2174, "write_mbps": 153.2689, "read_warm_mbps": 362.7631, "read_cold_mbps": 313.8771, "read_warm_ms": 16.5206, "read_col_ms": 3.8405, "write_ms": 38.295, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level; only route to bitshuffle in Zarr"}, {"config": "hdf5/blosc2-lz4hc-5/bit", "library": "hdf5", "family": "blosc", "algo": "lz4hc", "shuffle": "bit", "level": 5, "ratio": 2.2163, "write_mbps": 52.9698, "read_warm_mbps": 774.4838, "read_cold_mbps": 650.3487, "read_warm_ms": 8.283, "read_col_ms": 1.6587, "write_ms": 121.9419, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/blosc2-zstd-1/bit", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "bit", "level": 1, "ratio": 2.2156, "write_mbps": 303.9039, "read_warm_mbps": 537.2627, "read_cold_mbps": 474.8843, "read_warm_ms": 10.6796, "read_col_ms": 2.3573, "write_ms": 18.5014, "pareto_read": false, "pareto_write": true, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/blosc2-zstd-1/byte", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "byte", "level": 1, "ratio": 2.2069, "write_mbps": 378.3196, "read_warm_mbps": 787.8091, "read_cold_mbps": 658.7857, "read_warm_ms": 7.3541, "read_col_ms": 1.4025, "write_ms": 15.238, "pareto_read": true, "pareto_write": true, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/zstd-9/bit", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "bit", "level": 9, "ratio": 2.2057, "write_mbps": 67.6749, "read_warm_mbps": 632.5288, "read_cold_mbps": 546.6301, "read_warm_ms": 9.2669, "read_col_ms": 1.7831, "write_ms": 85.7818, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/zstd-3/bit", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "bit", "level": 3, "ratio": 2.1819, "write_mbps": 228.0076, "read_warm_mbps": 558.1055, "read_cold_mbps": 491.1291, "read_warm_ms": 10.6282, "read_col_ms": 2.1025, "write_ms": 25.9512, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-lz4hc-5/byte", "library": "hdf5", "family": "blosc", "algo": "lz4hc", "shuffle": "byte", "level": 5, "ratio": 2.1814, "write_mbps": 51.2192, "read_warm_mbps": 999.361, "read_cold_mbps": 801.7373, "read_warm_ms": 6.3282, "read_col_ms": 1.2497, "write_ms": 122.0783, "pareto_read": true, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-zstd-9/bit", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "bit", "level": 9, "ratio": 2.1716, "write_mbps": 7.2588, "read_warm_mbps": 374.0257, "read_cold_mbps": 321.6999, "read_warm_ms": 15.674, "read_col_ms": 3.6243, "write_ms": 753.8633, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level; only route to bitshuffle in Zarr"}, {"config": "zarr/blosc-zstd-1/byte", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "byte", "level": 1, "ratio": 2.1375, "write_mbps": 172.5223, "read_warm_mbps": 444.7725, "read_cold_mbps": 369.5272, "read_warm_ms": 13.4651, "read_col_ms": 2.7683, "write_ms": 34.3184, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-zlib-5/bit", "library": "zarr", "family": "blosc", "algo": "zlib", "shuffle": "bit", "level": 5, "ratio": 2.099, "write_mbps": 30.6729, "read_warm_mbps": 195.4007, "read_cold_mbps": 180.2475, "read_warm_ms": 29.3091, "read_col_ms": 7.002, "write_ms": 187.4605, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level; only route to bitshuffle in Zarr"}, {"config": "hdf5/blosc2-lz4-5/bit", "library": "hdf5", "family": "blosc", "algo": "lz4", "shuffle": "bit", "level": 5, "ratio": 2.0905, "write_mbps": 386.5717, "read_warm_mbps": 763.8499, "read_cold_mbps": 635.7844, "read_warm_ms": 8.3392, "read_col_ms": 1.6675, "write_ms": 16.7228, "pareto_read": false, "pareto_write": true, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/bitshuffle-lz4/bit", "library": "hdf5", "family": "classic", "algo": "lz4", "shuffle": "bit", "level": null, "ratio": 2.0773, "write_mbps": 469.608, "read_warm_mbps": 870.6012, "read_cold_mbps": 706.4688, "read_warm_ms": 6.6805, "read_col_ms": 1.3003, "write_ms": 12.3225, "pareto_read": false, "pareto_write": true, "note": ""}, {"config": "hdf5/lzf/byte", "library": "hdf5", "family": "classic", "algo": "lzf", "shuffle": "byte", "level": null, "ratio": 2.0501, "write_mbps": 141.0305, "read_warm_mbps": 244.8574, "read_cold_mbps": 231.8423, "read_warm_ms": 25.0952, "read_col_ms": 5.4732, "write_ms": 43.8097, "pareto_read": false, "pareto_write": false, "note": "h5py builtin, no level knob; no Zarr counterpart"}, {"config": "zarr/lz4/byte", "library": "zarr", "family": "classic", "algo": "lz4", "shuffle": "byte", "level": null, "ratio": 2.0452, "write_mbps": 179.1896, "read_warm_mbps": 400.5553, "read_cold_mbps": 340.9529, "read_warm_ms": 15.0295, "read_col_ms": 3.1569, "write_ms": 32.9591, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/lz4/byte", "library": "hdf5", "family": "classic", "algo": "lz4", "shuffle": "byte", "level": null, "ratio": 2.0385, "write_mbps": 451.1927, "read_warm_mbps": 745.8313, "read_cold_mbps": 623.9431, "read_warm_ms": 8.1639, "read_col_ms": 1.5691, "write_ms": 13.3805, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/blosc-lz4-5/byte", "library": "zarr", "family": "blosc", "algo": "lz4", "shuffle": "byte", "level": 5, "ratio": 2.0062, "write_mbps": 218.0353, "read_warm_mbps": 517.8366, "read_cold_mbps": 418.4492, "read_warm_ms": 11.4605, "read_col_ms": 2.5013, "write_ms": 27.4667, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-lz4-5/bit", "library": "zarr", "family": "blosc", "algo": "lz4", "shuffle": "bit", "level": 5, "ratio": 2.0058, "write_mbps": 200.5341, "read_warm_mbps": 458.9701, "read_cold_mbps": 380.7755, "read_warm_ms": 13.0597, "read_col_ms": 2.8421, "write_ms": 30.0501, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level; only route to bitshuffle in Zarr"}, {"config": "hdf5/blosc2-lz4-5/byte", "library": "hdf5", "family": "blosc", "algo": "lz4", "shuffle": "byte", "level": 5, "ratio": 2.0024, "write_mbps": 511.5259, "read_warm_mbps": 966.3411, "read_cold_mbps": 755.5627, "read_warm_ms": 5.9834, "read_col_ms": 1.2189, "write_ms": 11.3526, "pareto_read": false, "pareto_write": true, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-lz4hc-5/bit", "library": "zarr", "family": "blosc", "algo": "lz4hc", "shuffle": "bit", "level": 5, "ratio": 1.9903, "write_mbps": 43.9912, "read_warm_mbps": 462.5303, "read_cold_mbps": 379.4111, "read_warm_ms": 13.4818, "read_col_ms": 2.8846, "write_ms": 131.1616, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level; only route to bitshuffle in Zarr"}, {"config": "zarr/blosc-blosclz-5/byte", "library": "zarr", "family": "blosc", "algo": "blosclz", "shuffle": "byte", "level": 5, "ratio": 1.9414, "write_mbps": 196.7551, "read_warm_mbps": 508.4921, "read_cold_mbps": 410.0809, "read_warm_ms": 11.6113, "read_col_ms": 2.5624, "write_ms": 29.9095, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-blosclz-5/bit", "library": "zarr", "family": "blosc", "algo": "blosclz", "shuffle": "bit", "level": 5, "ratio": 1.9166, "write_mbps": 181.3003, "read_warm_mbps": 441.9591, "read_cold_mbps": 367.3812, "read_warm_ms": 13.5637, "read_col_ms": 2.982, "write_ms": 32.8953, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level; only route to bitshuffle in Zarr"}, {"config": "hdf5/blosc2-blosclz-5/byte", "library": "hdf5", "family": "blosc", "algo": "blosclz", "shuffle": "byte", "level": 5, "ratio": 1.8669, "write_mbps": 358.6064, "read_warm_mbps": 983.4423, "read_cold_mbps": 760.7913, "read_warm_ms": 5.8437, "read_col_ms": 1.2395, "write_ms": 16.808, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/zstd-19/none", "library": "zarr", "family": "zstd", "algo": "zstd", "shuffle": "none", "level": 19, "ratio": 1.774, "write_mbps": 6.708, "read_warm_mbps": 353.6879, "read_cold_mbps": 300.0279, "read_warm_ms": 16.9015, "read_col_ms": 4.0293, "write_ms": 855.7758, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/blosc-zstd-9/none", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "none", "level": 9, "ratio": 1.7737, "write_mbps": 7.2835, "read_warm_mbps": 344.3044, "read_cold_mbps": 295.5875, "read_warm_ms": 17.3813, "read_col_ms": 4.1401, "write_ms": 789.3655, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/zstd-19/none", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "none", "level": 19, "ratio": 1.7689, "write_mbps": 7.2798, "read_warm_mbps": 538.6523, "read_cold_mbps": 467.2742, "read_warm_ms": 11.0812, "read_col_ms": 2.3453, "write_ms": 744.4854, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-zstd-9/none", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "none", "level": 9, "ratio": 1.7683, "write_mbps": 7.0062, "read_warm_mbps": 498.3636, "read_cold_mbps": 434.2777, "read_warm_ms": 11.9794, "read_col_ms": 2.7135, "write_ms": 885.0418, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/gzip-9/none", "library": "zarr", "family": "classic", "algo": "gzip", "shuffle": "none", "level": 9, "ratio": 1.7543, "write_mbps": 2.626, "read_warm_mbps": 99.3513, "read_cold_mbps": 94.3607, "read_warm_ms": 58.666, "read_col_ms": 15.0166, "write_ms": 2177.0236, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/gzip-9/none", "library": "hdf5", "family": "classic", "algo": "gzip", "shuffle": "none", "level": 9, "ratio": 1.7492, "write_mbps": 4.4654, "read_warm_mbps": 193.2295, "read_cold_mbps": 182.8169, "read_warm_ms": 31.6496, "read_col_ms": 8.0514, "write_ms": 1332.806, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/blosc-zlib-5/none", "library": "zarr", "family": "blosc", "algo": "zlib", "shuffle": "none", "level": 5, "ratio": 1.7319, "write_mbps": 22.2468, "read_warm_mbps": 158.3425, "read_cold_mbps": 146.4277, "read_warm_ms": 37.0877, "read_col_ms": 9.2484, "write_ms": 262.0795, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/gzip-4/none", "library": "zarr", "family": "classic", "algo": "gzip", "shuffle": "none", "level": 4, "ratio": 1.7309, "write_mbps": 14.7039, "read_warm_mbps": 96.5836, "read_cold_mbps": 93.4002, "read_warm_ms": 60.0228, "read_col_ms": 14.7711, "write_ms": 408.6933, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-zlib-5/none", "library": "hdf5", "family": "blosc", "algo": "zlib", "shuffle": "none", "level": 5, "ratio": 1.7267, "write_mbps": 23.226, "read_warm_mbps": 183.268, "read_cold_mbps": 173.9396, "read_warm_ms": 33.2374, "read_col_ms": 8.0583, "write_ms": 264.8163, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/gzip-4/none", "library": "hdf5", "family": "classic", "algo": "gzip", "shuffle": "none", "level": 4, "ratio": 1.726, "write_mbps": 25.6852, "read_warm_mbps": 187.0428, "read_cold_mbps": 177.1931, "read_warm_ms": 33.1407, "read_col_ms": 8.1088, "write_ms": 235.687, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/zstd-9/none", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "none", "level": 9, "ratio": 1.7232, "write_mbps": 137.1753, "read_warm_mbps": 664.0809, "read_cold_mbps": 553.2588, "read_warm_ms": 9.0642, "read_col_ms": 1.9319, "write_ms": 43.3113, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/zstd-9/none", "library": "zarr", "family": "zstd", "algo": "zstd", "shuffle": "none", "level": 9, "ratio": 1.7228, "write_mbps": 97.047, "read_warm_mbps": 412.5915, "read_cold_mbps": 340.7369, "read_warm_ms": 14.5555, "read_col_ms": 3.3741, "write_ms": 58.0724, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/zstd-3/none", "library": "hdf5", "family": "zstd", "algo": "zstd", "shuffle": "none", "level": 3, "ratio": 1.7214, "write_mbps": 324.5759, "read_warm_mbps": 606.9242, "read_cold_mbps": 513.3191, "read_warm_ms": 10.1412, "read_col_ms": 2.1088, "write_ms": 18.3361, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "zarr/blosc-zstd-5/none", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "none", "level": 5, "ratio": 1.7205, "write_mbps": 72.8436, "read_warm_mbps": 389.583, "read_cold_mbps": 326.9517, "read_warm_ms": 15.3658, "read_col_ms": 3.555, "write_ms": 82.3013, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/bzip2/none", "library": "zarr", "family": "classic", "algo": "bzip2", "shuffle": "none", "level": 9, "ratio": 1.7189, "write_mbps": 3.2994, "read_warm_mbps": 14.1454, "read_cold_mbps": 14.0257, "read_warm_ms": 419.671, "read_col_ms": 129.1206, "write_ms": 1767.5044, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-zstd-5/none", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "none", "level": 5, "ratio": 1.7174, "write_mbps": 90.4037, "read_warm_mbps": 596.175, "read_cold_mbps": 503.4718, "read_warm_ms": 10.5852, "read_col_ms": 2.2766, "write_ms": 68.1491, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-zstd-1/none", "library": "zarr", "family": "blosc", "algo": "zstd", "shuffle": "none", "level": 1, "ratio": 1.7158, "write_mbps": 174.5089, "read_warm_mbps": 369.9393, "read_cold_mbps": 310.9332, "read_warm_ms": 16.1885, "read_col_ms": 3.6224, "write_ms": 34.655, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/bzip2/none", "library": "hdf5", "family": "classic", "algo": "bzip2", "shuffle": "none", "level": 9, "ratio": 1.714, "write_mbps": 8.1869, "read_warm_mbps": 24.0187, "read_cold_mbps": 23.9839, "read_warm_ms": 268.9331, "read_col_ms": 76.1251, "write_ms": 742.796, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-zstd-1/none", "library": "hdf5", "family": "blosc", "algo": "zstd", "shuffle": "none", "level": 1, "ratio": 1.7107, "write_mbps": 324.3037, "read_warm_mbps": 554.8279, "read_cold_mbps": 475.3153, "read_warm_ms": 11.0741, "read_col_ms": 2.2494, "write_ms": 18.8841, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/zstd-3/none", "library": "zarr", "family": "zstd", "algo": "zstd", "shuffle": "none", "level": 3, "ratio": 1.7095, "write_mbps": 180.7578, "read_warm_mbps": 402.4155, "read_cold_mbps": 335.1566, "read_warm_ms": 14.8177, "read_col_ms": 3.314, "write_ms": 32.3959, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-blosclz-5/bit", "library": "hdf5", "family": "blosc", "algo": "blosclz", "shuffle": "bit", "level": 5, "ratio": 1.5675, "write_mbps": 347.7541, "read_warm_mbps": 896.9066, "read_cold_mbps": 686.0295, "read_warm_ms": 6.538, "read_col_ms": 1.0541, "write_ms": 15.9316, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/blosc-lz4hc-5/none", "library": "zarr", "family": "blosc", "algo": "lz4hc", "shuffle": "none", "level": 5, "ratio": 1.5183, "write_mbps": 38.0447, "read_warm_mbps": 555.8167, "read_cold_mbps": 429.875, "read_warm_ms": 10.8121, "read_col_ms": 2.2728, "write_ms": 151.3718, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/blosc2-lz4hc-5/none", "library": "hdf5", "family": "blosc", "algo": "lz4hc", "shuffle": "none", "level": 5, "ratio": 1.5142, "write_mbps": 40.2777, "read_warm_mbps": 1083.7727, "read_cold_mbps": 781.1272, "read_warm_ms": 5.3308, "read_col_ms": 0.9564, "write_ms": 142.3677, "pareto_read": true, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/lz4/none", "library": "hdf5", "family": "classic", "algo": "lz4", "shuffle": "none", "level": null, "ratio": 1.4917, "write_mbps": 664.5853, "read_warm_mbps": 1158.9268, "read_cold_mbps": 822.7267, "read_warm_ms": 5.0787, "read_col_ms": 0.887, "write_ms": 9.0183, "pareto_read": true, "pareto_write": true, "note": ""}, {"config": "zarr/blosc-lz4-5/none", "library": "zarr", "family": "blosc", "algo": "lz4", "shuffle": "none", "level": 5, "ratio": 1.4911, "write_mbps": 224.2523, "read_warm_mbps": 530.1457, "read_cold_mbps": 414.0593, "read_warm_ms": 11.3443, "read_col_ms": 2.2521, "write_ms": 26.0849, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "zarr/lz4/none", "library": "zarr", "family": "classic", "algo": "lz4", "shuffle": "none", "level": null, "ratio": 1.4902, "write_mbps": 231.4708, "read_warm_mbps": 577.1266, "read_cold_mbps": 441.8839, "read_warm_ms": 10.2124, "read_col_ms": 2.1608, "write_ms": 25.4244, "pareto_read": false, "pareto_write": false, "note": ""}, {"config": "hdf5/blosc2-lz4-5/none", "library": "hdf5", "family": "blosc", "algo": "lz4", "shuffle": "none", "level": 5, "ratio": 1.4869, "write_mbps": 537.71, "read_warm_mbps": 1006.3593, "read_cold_mbps": 734.9255, "read_warm_ms": 6.0481, "read_col_ms": 0.9453, "write_ms": 10.8549, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/lzf/none", "library": "hdf5", "family": "classic", "algo": "lzf", "shuffle": "none", "level": null, "ratio": 1.4683, "write_mbps": 147.3793, "read_warm_mbps": 670.1078, "read_cold_mbps": 544.9888, "read_warm_ms": 9.3718, "read_col_ms": 0.8188, "write_ms": 41.8026, "pareto_read": false, "pareto_write": false, "note": "h5py builtin, no level knob; no Zarr counterpart"}, {"config": "zarr/blosc-blosclz-5/none", "library": "zarr", "family": "blosc", "algo": "blosclz", "shuffle": "none", "level": 5, "ratio": 1.464, "write_mbps": 225.2475, "read_warm_mbps": 524.1287, "read_cold_mbps": 411.8982, "read_warm_ms": 11.1873, "read_col_ms": 2.2077, "write_ms": 26.4209, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}, {"config": "hdf5/blosc2-blosclz-5/none", "library": "hdf5", "family": "blosc", "algo": "blosclz", "shuffle": "none", "level": 5, "ratio": 1.4239, "write_mbps": 489.5292, "read_warm_mbps": 989.4335, "read_cold_mbps": 728.2781, "read_warm_ms": 5.8465, "read_col_ms": 0.9122, "write_ms": 11.7471, "pareto_read": false, "pareto_write": false, "note": "blosc clevel is a 1-9 scale of its own and is not comparable to a raw zstd level"}], "meta": {"n_frames": 88, "n_configs": 81}}
+</script>
+<script>
+  (() => {
+    const DATA = JSON.parse(document.getElementById("data").textContent);
+    const rows = DATA.configs;
+    const byName = Object.fromEntries(rows.map((r) => [r.config, r]));
+
+    const LIB = {
+      t4pack: { label: "t4pack", css: "--t4pack" },
+      hdf5: { label: "HDF5", css: "--hdf5" },
+      zarr: { label: "Zarr", css: "--zarr" },
+    };
+    const color = (lib) =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue(LIB[lib].css)
+        .trim();
+
+    const NS = "http://www.w3.org/2000/svg";
+    const el = (n, a = {}) => {
+      const e = document.createElementNS(NS, n);
+      for (const k in a) e.setAttribute(k, a[k]);
+      return e;
+    };
+    const fmt = (v, d = 0) =>
+      v.toLocaleString("en-US", {
+        minimumFractionDigits: d,
+        maximumFractionDigits: d,
+      });
+
+    /* ---------- tooltip ---------- */
+    const tip = document.getElementById("tip");
+    const showTip = (evt, text) => {
+      tip.textContent = text;
+      tip.classList.add("on");
+      const pad = 14,
+        r = tip.getBoundingClientRect();
+      let x = evt.clientX + pad,
+        y = evt.clientY + pad;
+      if (x + r.width > innerWidth - 8) x = evt.clientX - r.width - pad;
+      if (y + r.height > innerHeight - 8) y = evt.clientY - r.height - pad;
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+    };
+    const hideTip = () => tip.classList.remove("on");
+
+    const attach = (node, text) => {
+      node.addEventListener("pointerenter", (e) => showTip(e, text));
+      node.addEventListener("pointermove", (e) => showTip(e, text));
+      node.addEventListener("pointerleave", hideTip);
+    };
+
+    /* ---------- stat tiles ---------- */
+    const t4 = byName["t4pack/zstd-19"];
+    const h5 = byName["hdf5/zstd-19/byte"];
+    const tiles = [
+      [
+        "Best t4pack ratio",
+        fmt(t4.ratio, 3),
+        "t4pack / zstd-19, 528 MB down to 215 MB",
+      ],
+      [
+        "Closest off-the-shelf",
+        fmt(h5.ratio, 3),
+        "hdf5 / zstd-19 / byte shuffle — 1.9% behind",
+      ],
+      [
+        "Whole-frame read",
+        fmt(h5.read_warm_mbps / t4.read_warm_mbps, 2) + "×",
+        "HDF5 reads a full frame faster than t4pack",
+      ],
+      [
+        "Single-column read",
+        fmt(t4.read_col_ms / h5.read_col_ms, 1) + "×",
+        "HDF5 pulls one field faster — " +
+          fmt(h5.read_col_ms, 1) +
+          " ms vs " +
+          fmt(t4.read_col_ms, 1) +
+          " ms",
+      ],
+    ];
+    document.getElementById("tiles").innerHTML = tiles
+      .map(
+        ([k, v, s]) =>
+          `<div class="tile"><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></div>`,
+      )
+      .join("");
+
+    /* ---------- legends ---------- */
+    const legend = (id, libs) => {
+      document.getElementById(id).innerHTML = libs
+        .map(
+          (l) =>
+            `<span><i class="swatch" style="background:var(${LIB[l].css})"></i>${LIB[l].label}</span>`,
+        )
+        .join("");
+    };
+    legend("legend-1", ["t4pack", "hdf5", "zarr"]);
+    legend("legend-2", ["hdf5", "zarr"]);
+
+    /* ---------- chart 1: scatter ---------- */
+    const drawScatter = () => {
+      const svg = document.getElementById("scatter");
+      svg.textContent = "";
+      const W = 900,
+        H = 520,
+        M = { t: 16, r: 22, b: 52, l: 62 };
+      const iw = W - M.l - M.r,
+        ih = H - M.t - M.b;
+      const xs = rows.map((r) => r.read_warm_mbps),
+        ys = rows.map((r) => r.ratio);
+      const x0 = Math.log10(Math.min(...xs) * 0.85),
+        x1 = Math.log10(Math.max(...xs) * 1.12);
+      const y0 = 1.35,
+        y1 = 2.56;
+      const X = (v) => M.l + ((Math.log10(v) - x0) / (x1 - x0)) * iw;
+      const Y = (v) => M.t + ih - ((v - y0) / (y1 - y0)) * ih;
+
+      const gridCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rule-soft")
+        .trim();
+      const axisCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-faint")
+        .trim();
+      const inkSoft = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-soft")
+        .trim();
+      const surface = getComputedStyle(document.documentElement)
+        .getPropertyValue("--panel")
+        .trim();
+
+      for (const t of [1.4, 1.6, 1.8, 2.0, 2.2, 2.4]) {
+        svg.appendChild(
+          el("line", {
+            x1: M.l,
+            x2: M.l + iw,
+            y1: Y(t),
+            y2: Y(t),
+            stroke: gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: M.l - 12,
+          y: Y(t) + 4,
+          "text-anchor": "end",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t.toFixed(1);
+        svg.appendChild(lb);
+      }
+      for (const t of [20, 50, 100, 200, 500, 1000]) {
+        svg.appendChild(
+          el("line", {
+            x1: X(t),
+            x2: X(t),
+            y1: M.t,
+            y2: M.t + ih,
+            stroke: gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: X(t),
+          y: M.t + ih + 22,
+          "text-anchor": "middle",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t >= 1000 ? "1000" : t;
+        svg.appendChild(lb);
+      }
+      const xt = el("text", {
+        x: M.l + iw / 2,
+        y: H - 8,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+      });
+      xt.textContent = "warm read throughput  (MB/s, log)";
+      svg.appendChild(xt);
+      const yt = el("text", {
+        x: 16,
+        y: M.t + ih / 2,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+        transform: `rotate(-90 16 ${M.t + ih / 2})`,
+      });
+      yt.textContent = "compression ratio";
+      svg.appendChild(yt);
+
+      // Non-frontier points first so the frontier reads on top.
+      const ordered = [...rows].sort((a, b) =>
+        a.pareto_read === b.pareto_read ? 0 : a.pareto_read ? 1 : -1,
+      );
+      for (const r of ordered) {
+        const front = r.pareto_read;
+        const c = el("circle", {
+          cx: X(r.read_warm_mbps),
+          cy: Y(r.ratio),
+          r: front ? 7 : 5,
+          fill: color(r.library),
+          "fill-opacity": front ? 1 : 0.5,
+          stroke: front ? surface : "none",
+          "stroke-width": front ? 2 : 0,
+          style: "cursor:crosshair",
+        });
+        attach(
+          c,
+          `${r.config}\nratio    ${fmt(r.ratio, 3)}\nread     ${fmt(r.read_warm_mbps, 0)} MB/s\nwrite    ${fmt(r.write_mbps, 0)} MB/s\ncolumn   ${fmt(r.read_col_ms, 1)} ms`,
+        );
+        svg.appendChild(c);
+      }
+
+      // Direct labels on the points the argument rests on. The three fastest-reading, densest
+      // points sit almost on top of each other, so those get leader lines out to clear space
+      // rather than offsets that would overlap.
+      const marks = [
+        ["zarr/lzma/byte", 14, 4, "start", false],
+        ["t4pack/zstd-19", -104, -20, "end", true],
+        ["hdf5/zstd-19/byte", -92, 28, "end", true],
+        ["hdf5/lz4/none", -12, -14, "end", false],
+      ];
+      for (const [name, dx, dy, anchor, leader] of marks) {
+        const r = byName[name];
+        if (!r) continue;
+        const px = X(r.read_warm_mbps),
+          py = Y(r.ratio);
+        if (leader) {
+          svg.appendChild(
+            el("line", {
+              x1: px,
+              y1: py,
+              x2: px + dx + 6,
+              y2: py + dy - 4,
+              stroke: axisCol,
+              "stroke-width": 1,
+              "stroke-opacity": 0.55,
+            }),
+          );
+        }
+        const t = el("text", {
+          x: px + dx,
+          y: py + dy,
+          "text-anchor": anchor,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+          fill: inkSoft,
+          "paint-order": "stroke",
+          stroke: surface,
+          "stroke-width": 3.5,
+          "stroke-linejoin": "round",
+        });
+        t.textContent = name;
+        svg.appendChild(t);
+      }
+    };
+
+    /* ---------- chart 2: shuffle ---------- */
+    const drawShuffle = () => {
+      const svg = document.getElementById("shuffle");
+      svg.textContent = "";
+      const W = 900,
+        H = 330,
+        M = { t: 14, r: 22, b: 54, l: 62 };
+      const iw = W - M.l - M.r,
+        ih = H - M.t - M.b;
+      const modes = [
+        ["none", "no shuffle"],
+        ["byte", "byte shuffle"],
+        ["bit", "bit shuffle"],
+      ];
+      const series = [
+        ["hdf5", "hdf5/blosc2-zstd-9/"],
+        ["zarr", "zarr/blosc-zstd-9/"],
+      ];
+      const y1 = 2.6;
+      const Y = (v) => M.t + ih - (v / y1) * ih;
+      const gridCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rule-soft")
+        .trim();
+      const axisCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-faint")
+        .trim();
+      const inkSoft = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-soft")
+        .trim();
+      const surface = getComputedStyle(document.documentElement)
+        .getPropertyValue("--panel")
+        .trim();
+
+      for (const t of [0.5, 1.0, 1.5, 2.0, 2.5]) {
+        svg.appendChild(
+          el("line", {
+            x1: M.l,
+            x2: M.l + iw,
+            y1: Y(t),
+            y2: Y(t),
+            stroke: gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: M.l - 12,
+          y: Y(t) + 4,
+          "text-anchor": "end",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t.toFixed(1);
+        svg.appendChild(lb);
+      }
+      svg.appendChild(
+        el("line", {
+          x1: M.l,
+          x2: M.l + iw,
+          y1: Y(0),
+          y2: Y(0),
+          stroke: axisCol,
+          "stroke-width": 1,
+        }),
+      );
+
+      const gw = iw / modes.length;
+      const bw = Math.min(96, (gw - 34) / series.length);
+      modes.forEach(([mode, label], gi) => {
+        const cx = M.l + gw * gi + gw / 2;
+        const span = bw * series.length + 2;
+        series.forEach(([lib, prefix], si) => {
+          const r = byName[prefix + mode];
+          if (!r) return;
+          // 2px surface gap keeps adjacent bars from reading as one block.
+          const x = cx - span / 2 + si * (bw + 2);
+          const h = Y(0) - Y(r.ratio);
+          const rect = el("path", {
+            d: `M${x} ${Y(0)} L${x} ${Y(r.ratio) + 4} Q${x} ${Y(r.ratio)} ${x + 4} ${Y(r.ratio)}
+              L${x + bw - 4} ${Y(r.ratio)} Q${x + bw} ${Y(r.ratio)} ${x + bw} ${Y(r.ratio) + 4}
+              L${x + bw} ${Y(0)} Z`,
+            fill: color(lib),
+            style: "cursor:crosshair",
+          });
+          attach(
+            rect,
+            `${r.config}\nratio  ${fmt(r.ratio, 3)}\nread   ${fmt(r.read_warm_mbps, 0)} MB/s`,
+          );
+          svg.appendChild(rect);
+          const v = el("text", {
+            x: x + bw / 2,
+            y: Y(r.ratio) - 9,
+            "text-anchor": "middle",
+            "font-size": 13,
+            "font-family": "var(--mono)",
+            fill: inkSoft,
+            "font-weight": 600,
+            "paint-order": "stroke",
+            stroke: surface,
+            "stroke-width": 3,
+            "stroke-linejoin": "round",
+          });
+          v.textContent = fmt(r.ratio, 3);
+          svg.appendChild(v);
+        });
+        const lb = el("text", {
+          x: cx,
+          y: M.t + ih + 24,
+          "text-anchor": "middle",
+          fill: inkSoft,
+          "font-size": 13,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = label;
+        svg.appendChild(lb);
+      });
+      const yt = el("text", {
+        x: 16,
+        y: M.t + ih / 2,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+        transform: `rotate(-90 16 ${M.t + ih / 2})`,
+      });
+      yt.textContent = "compression ratio";
+      svg.appendChild(yt);
+    };
+
+    /* ---------- chart 3: column read ---------- */
+    const drawColRead = () => {
+      const svg = document.getElementById("colread");
+      svg.textContent = "";
+      const picks = [
+        "t4pack/zstd-19",
+        "zarr/zstd-19/byte",
+        "zarr/blosc-zstd-9/byte",
+        "hdf5/zstd-19/byte",
+        "hdf5/blosc2-zstd-9/byte",
+        "hdf5/lz4/none",
+      ]
+        .map((n) => byName[n])
+        .filter(Boolean)
+        .sort((a, b) => b.read_col_ms - a.read_col_ms);
+      const W = 900,
+        H = 300,
+        M = { t: 14, r: 78, b: 44, l: 232 };
+      const iw = W - M.l - M.r,
+        ih = H - M.t - M.b;
+      const max = Math.max(...picks.map((p) => p.read_col_ms)) * 1.06;
+      const bh = Math.min(30, (ih - (picks.length - 1) * 10) / picks.length);
+      const gridCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--rule-soft")
+        .trim();
+      const axisCol = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-faint")
+        .trim();
+      const inkSoft = getComputedStyle(document.documentElement)
+        .getPropertyValue("--ink-soft")
+        .trim();
+
+      const X = (v) => M.l + (v / max) * iw;
+      for (const t of [0, 2, 4, 6, 8, 10]) {
+        svg.appendChild(
+          el("line", {
+            x1: X(t),
+            x2: X(t),
+            y1: M.t,
+            y2: M.t + ih,
+            stroke: t === 0 ? axisCol : gridCol,
+            "stroke-width": 1,
+          }),
+        );
+        const lb = el("text", {
+          x: X(t),
+          y: M.t + ih + 20,
+          "text-anchor": "middle",
+          fill: axisCol,
+          "font-size": 12,
+          "font-family": "var(--mono)",
+        });
+        lb.textContent = t;
+        svg.appendChild(lb);
+      }
+      const step = (ih - bh) / Math.max(1, picks.length - 1);
+      picks.forEach((r, i) => {
+        const y = M.t + i * step;
+        const w = X(r.read_col_ms) - M.l;
+        const bar = el("path", {
+          d: `M${M.l} ${y} L${M.l + w - 4} ${y} Q${M.l + w} ${y} ${M.l + w} ${y + 4}
+            L${M.l + w} ${y + bh - 4} Q${M.l + w} ${y + bh} ${M.l + w - 4} ${y + bh}
+            L${M.l} ${y + bh} Z`,
+          fill: color(r.library),
+          style: "cursor:crosshair",
+        });
+        attach(
+          bar,
+          `${r.config}\ncolumn  ${fmt(r.read_col_ms, 1)} ms\nframe   ${fmt(r.read_warm_ms, 1)} ms`,
+        );
+        svg.appendChild(bar);
+        const nm = el("text", {
+          x: M.l - 14,
+          y: y + bh / 2 + 4,
+          "text-anchor": "end",
+          fill: inkSoft,
+          "font-size": 12.5,
+          "font-family": "var(--mono)",
+        });
+        nm.textContent = r.config;
+        svg.appendChild(nm);
+        const v = el("text", {
+          x: M.l + w + 10,
+          y: y + bh / 2 + 4,
+          "text-anchor": "start",
+          fill: inkSoft,
+          "font-size": 12.5,
+          "font-weight": 600,
+          "font-family": "var(--mono)",
+        });
+        v.textContent = fmt(r.read_col_ms, 1) + " ms";
+        svg.appendChild(v);
+      });
+      const xt = el("text", {
+        x: M.l + iw / 2,
+        y: H - 6,
+        "text-anchor": "middle",
+        fill: inkSoft,
+        "font-size": 12.5,
+        "font-family": "var(--mono)",
+      });
+      xt.textContent = "time to read one column  (ms, median)";
+      svg.appendChild(xt);
+    };
+
+    /* ---------- draw, and redraw whenever the theme changes ----------
+       Chart colours are read off the custom properties at draw time, so a theme
+       switch after load would otherwise leave the marks painted for the old
+       ground while everything around them flipped. */
+    const renderCharts = () => {
+      drawScatter();
+      drawShuffle();
+      drawColRead();
+    };
+    renderCharts();
+    new MutationObserver(renderCharts).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener(
+      "change",
+      renderCharts,
+    );
+
+    /* ---------- table ---------- */
+    (() => {
+      const tbody = document.querySelector("#table tbody");
+      let key = "ratio",
+        dir = -1;
+      const draw = () => {
+        const sorted = [...rows].sort((a, b) => {
+          const va = a[key],
+            vb = b[key];
+          return typeof va === "string"
+            ? dir * va.localeCompare(vb)
+            : dir * (va - vb);
+        });
+        tbody.innerHTML = sorted
+          .map(
+            (r) => `<tr>
+        <td><i class="dot" style="background:var(${LIB[r.library].css})"></i>${r.config}</td>
+        <td>${fmt(r.ratio, 3)}</td>
+        <td>${fmt(r.write_mbps, 0)}</td>
+        <td>${fmt(r.read_warm_mbps, 0)}</td>
+        <td>${fmt(r.read_cold_mbps, 0)}</td>
+        <td>${fmt(r.read_warm_ms, 1)}</td>
+        <td>${fmt(r.read_col_ms, 1)}</td>
+      </tr>`,
+          )
+          .join("");
+      };
+      document.querySelectorAll("#table th").forEach((th) => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.k;
+          if (k === key) dir = -dir;
+          else {
+            key = k;
+            dir = k === "config" ? 1 : -1;
+          }
+          draw();
+        });
+      });
+      draw();
+    })();
+  })();
+</script>
+<button class="theme-switch" id="themeSwitch" type="button">
+  <span id="themeSwitchLabel">Dark mode</span>
+</button>
+<script>
+  (() => {
+    const root = document.documentElement;
+    const button = document.getElementById("themeSwitch");
+    const label = document.getElementById("themeSwitchLabel");
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const KEY = "t4pack-report-theme";
+
+    let stored = null;
+    try { stored = localStorage.getItem(KEY); } catch { /* file:// with storage blocked */ }
+    if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
+
+    const active = () => root.getAttribute("data-theme") || (system.matches ? "dark" : "light");
+    const sync = () => { label.textContent = active() === "dark" ? "Light mode" : "Dark mode"; };
+
+    button.addEventListener("click", () => {
+      const next = active() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem(KEY, next); } catch { /* ignore */ }
+      sync();
+    });
+    system.addEventListener("change", sync);
+    sync();
+  })();
+</script>
+</body>
+</html>

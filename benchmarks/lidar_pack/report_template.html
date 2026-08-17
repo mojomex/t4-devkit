@@ -757,8 +757,9 @@
     legend("legend-2", ["hdf5", "zarr"]);
 
     /* ---------- chart 1: scatter ---------- */
-    (() => {
+    const drawScatter = () => {
       const svg = document.getElementById("scatter");
+      svg.textContent = "";
       const W = 900,
         H = 520,
         M = { t: 16, r: 22, b: 52, l: 62 };
@@ -917,11 +918,12 @@
         t.textContent = name;
         svg.appendChild(t);
       }
-    })();
+    };
 
     /* ---------- chart 2: shuffle ---------- */
-    (() => {
+    const drawShuffle = () => {
       const svg = document.getElementById("shuffle");
+      svg.textContent = "";
       const W = 900,
         H = 330,
         M = { t: 14, r: 22, b: 54, l: 62 };
@@ -1045,11 +1047,12 @@
       });
       yt.textContent = "compression ratio";
       svg.appendChild(yt);
-    })();
+    };
 
     /* ---------- chart 3: column read ---------- */
-    (() => {
+    const drawColRead = () => {
       const svg = document.getElementById("colread");
+      svg.textContent = "";
       const picks = [
         "t4pack/zstd-19",
         "zarr/zstd-19/byte",
@@ -1149,7 +1152,26 @@
       });
       xt.textContent = "time to read one column  (ms, median)";
       svg.appendChild(xt);
-    })();
+    };
+
+    /* ---------- draw, and redraw whenever the theme changes ----------
+       Chart colours are read off the custom properties at draw time, so a theme
+       switch after load would otherwise leave the marks painted for the old
+       ground while everything around them flipped. */
+    const renderCharts = () => {
+      drawScatter();
+      drawShuffle();
+      drawColRead();
+    };
+    renderCharts();
+    new MutationObserver(renderCharts).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    matchMedia("(prefers-color-scheme: dark)").addEventListener(
+      "change",
+      renderCharts,
+    );
 
     /* ---------- table ---------- */
     (() => {
